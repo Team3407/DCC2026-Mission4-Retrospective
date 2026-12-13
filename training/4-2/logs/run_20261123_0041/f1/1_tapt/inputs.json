@@ -1,0 +1,17 @@
+{
+  "model": "<WORK>/models/klue__roberta-large",
+  "model_manifest": {
+    "hf_id": "klue/roberta-large",
+    "revision": "28d911204e9022eda172571ca8cc61eaffd942f7"
+  },
+  "train_ids": {
+    "path": "<WORK>/reproduce/dcc_m4_repro/splits/fit.txt",
+    "sha256": "b3fe9947eabf50240235157346ed8e3cf211aa89f4c7c8a2992dd2cab2c1f8e6",
+    "n": 26284
+  },
+  "eval_ids": {
+    "path": "<WORK>/reproduce/dcc_m4_repro/splits/dev.txt",
+    "sha256": "58561d6886a10ea22a09447467f7338642fed5c675e09b8c79abb99d20fb8681",
+    "n": 2916
+  }
+}

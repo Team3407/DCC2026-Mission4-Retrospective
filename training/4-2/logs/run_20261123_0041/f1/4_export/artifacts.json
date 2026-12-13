@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "elapsed_s": 237.1,
+  "files": {
+    "dev": {
+      "path": "<WORK>/ckpt/repro_final/20261123_0041/f1/4_export/dev.npz",
+      "sha256": "0025eca22672d24469fd56f72c7e1a58b3b82ebd07f99adf7d723769297e8db5",
+      "bytes": 1024597
+    },
+    "val": {
+      "path": "<WORK>/ckpt/repro_final/20261123_0041/f1/4_export/val.npz",
+      "sha256": "c7833c43d6e6adc84c77c69c2f63af4809643d4835a49ffa5e7c680cf02408f5",
+      "bytes": 1283364
+    }
+  }
+}

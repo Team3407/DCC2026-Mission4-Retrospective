@@ -1,0 +1,11 @@
+{
+  "model": "<WORK>/ckpt/repro_final/20261123_0041/f1/1_tapt/adapted_model",
+  "model_config_sha256": "0e6c6e5b6d88a02c556d41d40317da5527bcd4d905193d7939b05892597d7acd",
+  "train_ids_sha256": "b3fe9947eabf50240235157346ed8e3cf211aa89f4c7c8a2992dd2cab2c1f8e6",
+  "eval_ids_sha256": "58561d6886a10ea22a09447467f7338642fed5c675e09b8c79abb99d20fb8681",
+  "folds": {
+    "fit": 26284,
+    "dev": 2916,
+    "valid": 3640
+  }
+}

@@ -1,0 +1,4 @@
+2026-11-23 04:53:56,362 | INFO | ==== mix-write 시작 | run_dir=<WORK>/ckpt/repro_final/20261123_0041/mix
+2026-11-23 04:53:56,362 | INFO | 설정 {"stage": "write", "member": "['F1=<WORK>/ckpt/repro_final/20261123_0041/f1/4_export', 'F2=<WORK>/ckpt/repro_final/20261123_0041/f2/export', 'F3=<WORK>/ckpt/repro_final/20261123_0041/f3b']", "weights": "0.5,0.2,0.3", "run_dir": "<WORK>/ckpt/repro_final/20261123_0041/mix", "data_root": "<WORK>/work/m4/data", "train_ids": "<WORK>/reproduce/dcc_m4_repro/splits/fit.txt", "eval_ids": "<WORK>/reproduce/dcc_m4_repro/splits/dev.txt", "overwrite": "False", "log_root": "<WORK>/ckpt/repro_final/20261123_0041"}
+2026-11-23 04:53:57,221 | INFO | dev: 통화 끝 mF1 0.6535 | 규칙 정지(.8) 4-2 0.4791 (평균 정지 13.24)
+2026-11-23 04:53:58,274 | INFO | ==== mix-write completed | 0h00m01s

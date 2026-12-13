@@ -1,0 +1,10 @@
+{
+  "start": "<WORK>/ckpt/repro_final/20261123_0041/f1/2_full/final.pt",
+  "start_sha256": "3f286bcd7c67197fdc7ec3119ee3a9aeebb5ba01f27fbd23632e38bbd0e2adee",
+  "train_ids": {
+    "path": "<WORK>/reproduce/dcc_m4_repro/splits/fit.txt",
+    "sha256": "b3fe9947eabf50240235157346ed8e3cf211aa89f4c7c8a2992dd2cab2c1f8e6",
+    "n": 26284
+  },
+  "forbid_ids_sha256": "58561d6886a10ea22a09447467f7338642fed5c675e09b8c79abb99d20fb8681"
+}

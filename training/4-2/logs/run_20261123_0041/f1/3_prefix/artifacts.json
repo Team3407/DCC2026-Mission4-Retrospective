@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "elapsed_s": 675.1,
+  "files": {
+    "final_pt": {
+      "path": "<WORK>/ckpt/repro_final/20261123_0041/f1/3_prefix/final.pt",
+      "sha256": "5f7f0216aeec37bdbe59f79c5850f14e5189292ad9c008071d9d8ed7a5e829aa",
+      "bytes": 1342627185
+    }
+  }
+}

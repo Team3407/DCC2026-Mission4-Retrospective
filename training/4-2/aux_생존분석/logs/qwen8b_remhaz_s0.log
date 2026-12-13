@@ -1,0 +1,151 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+fit 26284 / dev 2916 / valid 3640, 1024토큰 넘는 fit 통화 3
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<02:18,  2.86it/s]Loading weights:   1%|          | 4/398 [00:00<00:38, 10.29it/s]Loading weights:   4%|▍         | 15/398 [00:00<00:10, 36.39it/s]Loading weights:   7%|▋         | 26/398 [00:00<00:06, 54.80it/s]Loading weights:   9%|▉         | 37/398 [00:00<00:05, 67.99it/s]Loading weights:  12%|█▏        | 48/398 [00:00<00:04, 76.56it/s]Loading weights:  15%|█▍        | 59/398 [00:01<00:04, 80.95it/s]Loading weights:  18%|█▊        | 70/398 [00:01<00:03, 82.06it/s]Loading weights:  20%|██        | 81/398 [00:01<00:03, 85.88it/s]Loading weights:  23%|██▎       | 92/398 [00:01<00:03, 86.73it/s]Loading weights:  26%|██▌       | 103/398 [00:01<00:03, 88.31it/s]Loading weights:  28%|██▊       | 113/398 [00:01<00:03, 86.10it/s]Loading weights:  31%|███       | 122/398 [00:01<00:03, 72.49it/s]Loading weights:  33%|███▎      | 130/398 [00:01<00:03, 72.22it/s]Loading weights:  35%|███▍      | 138/398 [00:02<00:05, 44.04it/s]Loading weights:  37%|███▋      | 146/398 [00:02<00:05, 45.34it/s]Loading weights:  38%|███▊      | 152/398 [00:03<00:17, 13.83it/s]Loading weights:  39%|███▉      | 157/398 [00:04<00:17, 13.74it/s]Loading weights:  40%|████      | 161/398 [00:04<00:21, 11.01it/s]Loading weights:  42%|████▏     | 168/398 [00:05<00:15, 15.07it/s]Loading weights:  43%|████▎     | 172/398 [00:05<00:13, 16.84it/s]Loading weights:  45%|████▍     | 179/398 [00:05<00:09, 22.21it/s]Loading weights:  46%|████▌     | 184/398 [00:05<00:08, 24.27it/s]Loading weights:  48%|████▊     | 190/398 [00:05<00:07, 28.95it/s]Loading weights:  49%|████▉     | 195/398 [00:05<00:06, 29.60it/s]Loading weights:  51%|█████     | 201/398 [00:06<00:11, 17.59it/s]Loading weights:  51%|█████▏    | 204/398 [00:08<00:28,  6.76it/s]Loading weights:  53%|█████▎    | 212/398 [00:08<00:17, 10.37it/s]Loading weights:  55%|█████▍    | 218/398 [00:08<00:12, 13.86it/s]Loading weights:  56%|█████▋    | 224/398 [00:08<00:09, 17.94it/s]Loading weights:  59%|█████▉    | 234/398 [00:08<00:06, 25.60it/s]Loading weights:  60%|██████    | 239/398 [00:08<00:05, 28.83it/s]Loading weights:  62%|██████▏   | 245/398 [00:08<00:04, 33.54it/s]Loading weights:  64%|██████▍   | 256/398 [00:08<00:03, 45.12it/s]Loading weights:  67%|██████▋   | 267/398 [00:09<00:02, 53.99it/s]Loading weights:  70%|██████▉   | 278/398 [00:09<00:01, 63.34it/s]Loading weights:  73%|███████▎  | 289/398 [00:09<00:01, 71.87it/s]Loading weights:  75%|███████▌  | 300/398 [00:09<00:01, 78.30it/s]Loading weights:  78%|███████▊  | 311/398 [00:09<00:01, 83.64it/s]Loading weights:  81%|████████  | 322/398 [00:09<00:00, 82.97it/s]Loading weights:  83%|████████▎ | 331/398 [00:09<00:00, 79.97it/s]Loading weights:  85%|████████▌ | 340/398 [00:10<00:01, 53.08it/s]Loading weights:  87%|████████▋ | 347/398 [00:10<00:01, 28.03it/s]Loading weights:  89%|████████▉ | 356/398 [00:10<00:01, 31.74it/s]Loading weights:  91%|█████████ | 361/398 [00:11<00:01, 32.70it/s]Loading weights:  92%|█████████▏| 368/398 [00:11<00:00, 36.71it/s]Loading weights:  95%|█████████▌| 379/398 [00:11<00:00, 48.01it/s]Loading weights:  98%|█████████▊| 390/398 [00:11<00:00, 58.56it/s]Loading weights: 100%|██████████| 398/398 [00:11<00:00, 34.65it/s]
+[transformers] [1mQwen3Model LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+<HOME>/miniconda3/envs/dcc119/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py:1263: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+trainable params: 43,646,976 || all params: 7,612,052,480 || trainable%: 0.5734
+ep1 400/26284 loss 1.4657 156s (에폭당 예상 2.8h)
+ep1 800/26284 loss 1.3329 305s (에폭당 예상 2.8h)
+ep1 1200/26284 loss 1.1075 461s (에폭당 예상 2.8h)
+ep1 1600/26284 loss 1.0419 616s (에폭당 예상 2.8h)
+ep1 2000/26284 loss 1.0722 771s (에폭당 예상 2.8h)
+ep1 2400/26284 loss 1.0323 927s (에폭당 예상 2.8h)
+ep1 2800/26284 loss 0.9859 1080s (에폭당 예상 2.8h)
+ep1 3200/26284 loss 0.9726 1236s (에폭당 예상 2.8h)
+ep1 3600/26284 loss 0.9719 1386s (에폭당 예상 2.8h)
+ep1 4000/26284 loss 0.9710 1540s (에폭당 예상 2.8h)
+ep1 4400/26284 loss 1.0000 1694s (에폭당 예상 2.8h)
+ep1 4800/26284 loss 0.9725 1850s (에폭당 예상 2.8h)
+ep1 5200/26284 loss 0.9671 2002s (에폭당 예상 2.8h)
+ep1 5600/26284 loss 0.9471 2158s (에폭당 예상 2.8h)
+ep1 6000/26284 loss 0.9597 2310s (에폭당 예상 2.8h)
+ep1 6400/26284 loss 0.9254 2462s (에폭당 예상 2.8h)
+ep1 6800/26284 loss 0.9837 2612s (에폭당 예상 2.8h)
+ep1 7200/26284 loss 0.9499 2767s (에폭당 예상 2.8h)
+ep1 7600/26284 loss 0.9133 2920s (에폭당 예상 2.8h)
+ep1 8000/26284 loss 0.9584 3070s (에폭당 예상 2.8h)
+ep1 8400/26284 loss 0.9501 3224s (에폭당 예상 2.8h)
+ep1 8800/26284 loss 0.8848 3378s (에폭당 예상 2.8h)
+ep1 9200/26284 loss 0.8821 3533s (에폭당 예상 2.8h)
+ep1 9600/26284 loss 0.9262 3689s (에폭당 예상 2.8h)
+ep1 10000/26284 loss 0.9368 3842s (에폭당 예상 2.8h)
+ep1 10400/26284 loss 0.9431 3996s (에폭당 예상 2.8h)
+ep1 10800/26284 loss 0.9293 4150s (에폭당 예상 2.8h)
+ep1 11200/26284 loss 0.9072 4304s (에폭당 예상 2.8h)
+ep1 11600/26284 loss 0.9313 4453s (에폭당 예상 2.8h)
+ep1 12000/26284 loss 0.8969 4606s (에폭당 예상 2.8h)
+ep1 12400/26284 loss 0.9577 4755s (에폭당 예상 2.8h)
+ep1 12800/26284 loss 0.9596 4908s (에폭당 예상 2.8h)
+ep1 13200/26284 loss 0.9381 5059s (에폭당 예상 2.8h)
+ep1 13600/26284 loss 0.9499 5210s (에폭당 예상 2.8h)
+ep1 14000/26284 loss 0.9316 5363s (에폭당 예상 2.8h)
+ep1 14400/26284 loss 0.9688 5519s (에폭당 예상 2.8h)
+ep1 14800/26284 loss 0.8904 5670s (에폭당 예상 2.8h)
+ep1 15200/26284 loss 0.9273 5822s (에폭당 예상 2.8h)
+ep1 15600/26284 loss 0.9343 5970s (에폭당 예상 2.8h)
+ep1 16000/26284 loss 0.9472 6120s (에폭당 예상 2.8h)
+ep1 16400/26284 loss 0.9588 6274s (에폭당 예상 2.8h)
+ep1 16800/26284 loss 0.9322 6426s (에폭당 예상 2.8h)
+ep1 17200/26284 loss 0.9386 6577s (에폭당 예상 2.8h)
+ep1 17600/26284 loss 0.9121 6729s (에폭당 예상 2.8h)
+ep1 18000/26284 loss 0.9468 6882s (에폭당 예상 2.8h)
+ep1 18400/26284 loss 0.8954 7032s (에폭당 예상 2.8h)
+ep1 18800/26284 loss 0.9220 7184s (에폭당 예상 2.8h)
+ep1 19200/26284 loss 0.9486 7336s (에폭당 예상 2.8h)
+ep1 19600/26284 loss 0.9661 7491s (에폭당 예상 2.8h)
+ep1 20000/26284 loss 0.9181 7648s (에폭당 예상 2.8h)
+ep1 20400/26284 loss 0.9049 7803s (에폭당 예상 2.8h)
+ep1 20800/26284 loss 0.9278 7956s (에폭당 예상 2.8h)
+ep1 21200/26284 loss 0.9111 8108s (에폭당 예상 2.8h)
+ep1 21600/26284 loss 0.8954 8265s (에폭당 예상 2.8h)
+ep1 22000/26284 loss 0.9183 8421s (에폭당 예상 2.8h)
+ep1 22400/26284 loss 0.9337 8573s (에폭당 예상 2.8h)
+ep1 22800/26284 loss 0.9239 8725s (에폭당 예상 2.8h)
+ep1 23200/26284 loss 0.8996 8880s (에폭당 예상 2.8h)
+ep1 23600/26284 loss 0.9837 9033s (에폭당 예상 2.8h)
+ep1 24000/26284 loss 0.9354 9189s (에폭당 예상 2.8h)
+ep1 24400/26284 loss 0.9329 9342s (에폭당 예상 2.8h)
+ep1 24800/26284 loss 0.9178 9497s (에폭당 예상 2.8h)
+ep1 25200/26284 loss 0.8916 9651s (에폭당 예상 2.8h)
+ep1 25600/26284 loss 0.9025 9800s (에폭당 예상 2.8h)
+ep1 26000/26284 loss 0.9087 9951s (에폭당 예상 2.8h)
+[check_stream] 통화 5개, 접두 vs 전체 최대 확률 차 3.41e-03
+[dev ep1] 공식 4-1 top1 0.5260 | 엄격 p≥0.5 0.5257
+에폭 1 저장 <HOME>/dcc119/outputs/m4/ledger/qwen8b-remhaz-ep1 10856s
+ep2 400/26284 loss 1.4904 11007s (에폭당 예상 3.0h)
+ep2 800/26284 loss 0.8652 11162s (에폭당 예상 3.0h)
+ep2 1200/26284 loss 0.8500 11315s (에폭당 예상 3.0h)
+ep2 1600/26284 loss 0.8788 11467s (에폭당 예상 3.0h)
+ep2 2000/26284 loss 0.8955 11618s (에폭당 예상 3.0h)
+ep2 2400/26284 loss 0.8843 11769s (에폭당 예상 3.0h)
+ep2 2800/26284 loss 0.8928 11919s (에폭당 예상 3.0h)
+ep2 3200/26284 loss 0.8787 12072s (에폭당 예상 3.0h)
+ep2 3600/26284 loss 0.9033 12224s (에폭당 예상 3.0h)
+ep2 4000/26284 loss 0.8724 12376s (에폭당 예상 3.0h)
+ep2 4400/26284 loss 0.8652 12529s (에폭당 예상 3.0h)
+ep2 4800/26284 loss 0.8571 12682s (에폭당 예상 3.0h)
+ep2 5200/26284 loss 0.8767 12835s (에폭당 예상 3.0h)
+ep2 5600/26284 loss 0.8841 12985s (에폭당 예상 3.0h)
+ep2 6000/26284 loss 0.8946 13139s (에폭당 예상 3.0h)
+ep2 6400/26284 loss 0.8406 13287s (에폭당 예상 3.0h)
+ep2 6800/26284 loss 0.8523 13439s (에폭당 예상 3.0h)
+ep2 7200/26284 loss 0.8594 13593s (에폭당 예상 3.0h)
+ep2 7600/26284 loss 0.8338 13750s (에폭당 예상 3.0h)
+ep2 8000/26284 loss 0.8611 13907s (에폭당 예상 3.0h)
+ep2 8400/26284 loss 0.8280 14062s (에폭당 예상 3.0h)
+ep2 8800/26284 loss 0.8583 14212s (에폭당 예상 3.0h)
+ep2 9200/26284 loss 0.8981 14368s (에폭당 예상 3.0h)
+ep2 9600/26284 loss 0.8891 14521s (에폭당 예상 3.0h)
+ep2 10000/26284 loss 0.8885 14674s (에폭당 예상 3.0h)
+ep2 10400/26284 loss 0.8612 14824s (에폭당 예상 3.0h)
+ep2 10800/26284 loss 0.8591 14980s (에폭당 예상 2.9h)
+ep2 11200/26284 loss 0.8443 15132s (에폭당 예상 2.9h)
+ep2 11600/26284 loss 0.8619 15284s (에폭당 예상 2.9h)
+ep2 12000/26284 loss 0.8334 15437s (에폭당 예상 2.9h)
+ep2 12400/26284 loss 0.8845 15587s (에폭당 예상 2.9h)
+ep2 12800/26284 loss 0.8541 15740s (에폭당 예상 2.9h)
+ep2 13200/26284 loss 0.8494 15891s (에폭당 예상 2.9h)
+ep2 13600/26284 loss 0.8732 16043s (에폭당 예상 2.9h)
+ep2 14000/26284 loss 0.8218 16197s (에폭당 예상 2.9h)
+ep2 14400/26284 loss 0.8312 16349s (에폭당 예상 2.9h)
+ep2 14800/26284 loss 0.8859 16499s (에폭당 예상 2.9h)
+ep2 15200/26284 loss 0.8385 16652s (에폭당 예상 2.9h)
+ep2 15600/26284 loss 0.8772 16808s (에폭당 예상 2.9h)
+ep2 16000/26284 loss 0.8777 16963s (에폭당 예상 2.9h)
+ep2 16400/26284 loss 0.8098 17114s (에폭당 예상 2.9h)
+ep2 16800/26284 loss 0.9014 17267s (에폭당 예상 2.9h)
+ep2 17200/26284 loss 0.8952 17423s (에폭당 예상 2.9h)
+ep2 17600/26284 loss 0.8519 17573s (에폭당 예상 2.9h)
+ep2 18000/26284 loss 0.8367 17728s (에폭당 예상 2.9h)
+ep2 18400/26284 loss 0.8704 17880s (에폭당 예상 2.9h)
+ep2 18800/26284 loss 0.8335 18035s (에폭당 예상 2.9h)
+ep2 19200/26284 loss 0.8409 18186s (에폭당 예상 2.9h)
+ep2 19600/26284 loss 0.8786 18341s (에폭당 예상 2.9h)
+ep2 20000/26284 loss 0.8853 18494s (에폭당 예상 2.9h)
+ep2 20400/26284 loss 0.8547 18647s (에폭당 예상 2.9h)
+ep2 20800/26284 loss 0.8132 18799s (에폭당 예상 2.9h)
+ep2 21200/26284 loss 0.8678 18952s (에폭당 예상 2.9h)
+ep2 21600/26284 loss 0.9045 19112s (에폭당 예상 2.9h)
+ep2 22000/26284 loss 0.9035 19264s (에폭당 예상 2.9h)
+ep2 22400/26284 loss 0.8536 19417s (에폭당 예상 2.9h)
+ep2 22800/26284 loss 0.8789 19570s (에폭당 예상 2.9h)
+ep2 23200/26284 loss 0.8452 19729s (에폭당 예상 2.9h)
+ep2 23600/26284 loss 0.8664 19885s (에폭당 예상 2.9h)
+ep2 24000/26284 loss 0.8537 20036s (에폭당 예상 2.9h)
+ep2 24400/26284 loss 0.8165 20189s (에폭당 예상 2.9h)
+ep2 24800/26284 loss 0.8502 20340s (에폭당 예상 2.9h)
+ep2 25200/26284 loss 0.8589 20495s (에폭당 예상 2.9h)
+ep2 25600/26284 loss 0.8870 20650s (에폭당 예상 2.9h)
+ep2 26000/26284 loss 0.8895 20803s (에폭당 예상 2.9h)
+[dev ep2] 공식 4-1 top1 0.5326 | 엄격 p≥0.5 0.5317
+에폭 2 저장 <HOME>/dcc119/outputs/m4/ledger/qwen8b-remhaz-ep2 21704s
+DONE
+ALL_DONE

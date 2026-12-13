@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "elapsed_s": 1312.0,
+  "files": {
+    "ckpt": {
+      "path": "<WORK>/ckpt/repro_final/20261123_0041/f2/train/seed0.pt",
+      "sha256": "4e2e05e00408af051bfc0a871d862e669a8872bbe41455584615b00d1d26e0fe",
+      "bytes": 1348880007
+    }
+  }
+}

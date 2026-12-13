@@ -1,0 +1,2 @@
+{"time": "2026-11-23T01:49:47+09:00", "elapsed_s": 13.6, "event": "export", "split": "dev", "calls": 2916, "moments": 89279, "mean_prob": 0.24747323989868164}
+{"time": "2026-11-23T01:50:02+09:00", "elapsed_s": 28.1, "event": "export", "split": "val", "calls": 3640, "moments": 111947, "mean_prob": 0.24715541303157806}

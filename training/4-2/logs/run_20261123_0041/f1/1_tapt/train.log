@@ -1,0 +1,85 @@
+2026-11-23 00:41:23,279 | INFO | ==== tapt 시작 | run_dir=<WORK>/ckpt/repro_final/20261123_0041/f1/1_tapt
+2026-11-23 00:41:23,279 | INFO | 설정 {"stage": "all", "model_dir": "<WORK>/models/klue__roberta-large", "out_dir": "<WORK>/ckpt/repro_final/20261123_0041/f1", "max_steps": "0", "stop_after": "0", "log_every": "50", "init_ckpt": "None", "ckpt": "None", "run_dir": "<WORK>/ckpt/repro_final/20261123_0041/f1/1_tapt", "data_root": "<WORK>/work/m4/data", "train_ids": "<WORK>/reproduce/dcc_m4_repro/splits/fit.txt", "eval_ids": "<WORK>/reproduce/dcc_m4_repro/splits/dev.txt", "overwrite": "False", "log_root": "<WORK>/ckpt/repro_final/20261123_0041", "forbid_ids": "<WORK>/reproduce/dcc_m4_repro/splits/dev.txt", "max_length": "512", "batch_size": "8", "grad_accum": "2", "eval_batch_size": "8", "epochs": "2", "lr": "5e-05", "weight_decay": "0.01", "mlm_probability": "0.15", "seed": "42"}
+2026-11-23 00:41:43,199 | INFO | fit: 통화 26284 | 토큰 6,574,864 | 512토큰 초과 절단 713
+2026-11-23 00:41:45,575 | INFO | dev: 통화 2916 | 토큰 734,314 | 512토큰 초과 절단 75
+2026-11-23 00:41:46,117 | INFO | 모델 파라미터 336,690,432 | 총 step 3286 | warmup 197
+2026-11-23 00:41:47,401 | INFO | [orig] step 1 train_mlm_loss 5.116396 masked_tokens 366
+2026-11-23 00:41:47,407 | INFO | [tapt] ep1 step 1/3286 | mlm 5.1164 | lr 2.538e-07 | gnorm 26.168 | 0.00 step/s | 1,881 tok/s | ETA 1h10m35s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 6.46, 'mem_peak_gib': 6.29}
+2026-11-23 00:41:47,593 | INFO | [orig] step 2 train_mlm_loss 5.056059 masked_tokens 666
+2026-11-23 00:41:47,771 | INFO | [orig] step 3 train_mlm_loss 4.411295 masked_tokens 635
+2026-11-23 00:41:47,998 | INFO | [orig] step 4 train_mlm_loss 4.324357 masked_tokens 655
+2026-11-23 00:41:48,358 | INFO | [orig] step 5 train_mlm_loss 4.435703 masked_tokens 560
+2026-11-23 00:41:48,523 | INFO | [orig] step 6 train_mlm_loss 4.290943 masked_tokens 537
+2026-11-23 00:41:48,686 | INFO | [orig] step 7 train_mlm_loss 4.227133 masked_tokens 610
+2026-11-23 00:41:48,845 | INFO | [orig] step 8 train_mlm_loss 4.069464 masked_tokens 522
+2026-11-23 00:41:49,031 | INFO | [orig] step 9 train_mlm_loss 4.211077 masked_tokens 844
+2026-11-23 00:41:49,199 | INFO | [orig] step 10 train_mlm_loss 4.274037 masked_tokens 630
+2026-11-23 00:41:55,935 | INFO | [tapt] ep1 step 50/3286 | mlm 1.9375 | lr 1.269e-05 | gnorm 6.931 | 5.86 step/s | 23,486 tok/s | ETA 0h10m35s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.48, 'mem_peak_gib': 10.88}
+2026-11-23 00:42:04,262 | INFO | [tapt] ep1 step 100/3286 | mlm 1.7912 | lr 2.538e-05 | gnorm 6.706 | 6.01 step/s | 24,045 tok/s | ETA 0h09m38s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:42:12,497 | INFO | [tapt] ep1 step 150/3286 | mlm 1.4313 | lr 3.807e-05 | gnorm 7.888 | 6.07 step/s | 23,832 tok/s | ETA 0h09m11s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:42:20,850 | INFO | [tapt] ep1 step 200/3286 | mlm 1.3432 | lr 4.995e-05 | gnorm 5.271 | 5.99 step/s | 24,072 tok/s | ETA 0h08m55s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:42:29,165 | INFO | [tapt] ep1 step 250/3286 | mlm 1.7004 | lr 4.914e-05 | gnorm 6.681 | 6.01 step/s | 23,278 tok/s | ETA 0h08m42s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:42:37,437 | INFO | [tapt] ep1 step 300/3286 | mlm 1.4645 | lr 4.833e-05 | gnorm 6.667 | 6.05 step/s | 23,844 tok/s | ETA 0h08m30s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:42:45,794 | INFO | [tapt] ep1 step 350/3286 | mlm 1.4425 | lr 4.752e-05 | gnorm 6.030 | 5.98 step/s | 24,188 tok/s | ETA 0h08m20s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:42:54,155 | INFO | [tapt] ep1 step 400/3286 | mlm 1.6587 | lr 4.671e-05 | gnorm 5.305 | 5.98 step/s | 24,109 tok/s | ETA 0h08m10s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:43:02,366 | INFO | [tapt] ep1 step 450/3286 | mlm 1.2035 | lr 4.590e-05 | gnorm 5.588 | 6.09 step/s | 23,529 tok/s | ETA 0h08m00s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:43:10,754 | INFO | [tapt] ep1 step 500/3286 | mlm 1.4661 | lr 4.510e-05 | gnorm 5.139 | 5.96 step/s | 23,524 tok/s | ETA 0h07m51s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:43:19,026 | INFO | [tapt] ep1 step 550/3286 | mlm 1.4001 | lr 4.429e-05 | gnorm 4.265 | 6.04 step/s | 24,550 tok/s | ETA 0h07m42s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:43:27,360 | INFO | [tapt] ep1 step 600/3286 | mlm 1.3583 | lr 4.348e-05 | gnorm 4.841 | 6.00 step/s | 25,437 tok/s | ETA 0h07m33s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:43:35,729 | INFO | [tapt] ep1 step 650/3286 | mlm 1.0701 | lr 4.267e-05 | gnorm 4.966 | 5.97 step/s | 25,323 tok/s | ETA 0h07m24s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:43:44,073 | INFO | [tapt] ep1 step 700/3286 | mlm 1.1816 | lr 4.186e-05 | gnorm 4.359 | 5.99 step/s | 23,756 tok/s | ETA 0h07m15s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:43:52,553 | INFO | [tapt] ep1 step 750/3286 | mlm 1.4967 | lr 4.105e-05 | gnorm 4.531 | 5.90 step/s | 25,392 tok/s | ETA 0h07m07s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:44:00,817 | INFO | [tapt] ep1 step 800/3286 | mlm 1.2746 | lr 4.024e-05 | gnorm 4.568 | 6.05 step/s | 23,162 tok/s | ETA 0h06m58s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:44:09,148 | INFO | [tapt] ep1 step 850/3286 | mlm 1.4161 | lr 3.943e-05 | gnorm 3.554 | 6.00 step/s | 24,856 tok/s | ETA 0h06m49s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:44:17,384 | INFO | [tapt] ep1 step 900/3286 | mlm 1.0750 | lr 3.862e-05 | gnorm 4.803 | 6.07 step/s | 23,325 tok/s | ETA 0h06m41s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:44:25,678 | INFO | [tapt] ep1 step 950/3286 | mlm 1.4628 | lr 3.781e-05 | gnorm 4.050 | 6.03 step/s | 24,355 tok/s | ETA 0h06m32s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:44:33,918 | INFO | [tapt] ep1 step 1000/3286 | mlm 1.4067 | lr 3.700e-05 | gnorm 4.307 | 6.07 step/s | 24,448 tok/s | ETA 0h06m23s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.6, 'mem_peak_gib': 10.98}
+2026-11-23 00:44:42,276 | INFO | [tapt] ep1 step 1050/3286 | mlm 1.3042 | lr 3.619e-05 | gnorm 4.667 | 5.98 step/s | 23,724 tok/s | ETA 0h06m15s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.62, 'mem_peak_gib': 10.98}
+2026-11-23 00:44:50,641 | INFO | [tapt] ep1 step 1100/3286 | mlm 1.1507 | lr 3.538e-05 | gnorm 4.677 | 5.98 step/s | 22,324 tok/s | ETA 0h06m06s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.62, 'mem_peak_gib': 10.98}
+2026-11-23 00:44:59,108 | INFO | [tapt] ep1 step 1150/3286 | mlm 1.1961 | lr 3.457e-05 | gnorm 6.760 | 5.91 step/s | 24,250 tok/s | ETA 0h05m58s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.98}
+2026-11-23 00:45:07,493 | INFO | [tapt] ep1 step 1200/3286 | mlm 1.4198 | lr 3.376e-05 | gnorm 3.285 | 5.96 step/s | 24,253 tok/s | ETA 0h05m50s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.98}
+2026-11-23 00:45:15,783 | INFO | [tapt] ep1 step 1250/3286 | mlm 1.2707 | lr 3.296e-05 | gnorm 3.618 | 6.03 step/s | 23,246 tok/s | ETA 0h05m41s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.98}
+2026-11-23 00:45:24,060 | INFO | [tapt] ep1 step 1300/3286 | mlm 1.2420 | lr 3.215e-05 | gnorm 4.039 | 6.04 step/s | 22,538 tok/s | ETA 0h05m32s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.98}
+2026-11-23 00:45:32,517 | INFO | [tapt] ep1 step 1350/3286 | mlm 1.1129 | lr 3.134e-05 | gnorm 4.353 | 5.91 step/s | 24,680 tok/s | ETA 0h05m24s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.98}
+2026-11-23 00:45:40,924 | INFO | [tapt] ep1 step 1400/3286 | mlm 1.2679 | lr 3.053e-05 | gnorm 3.724 | 5.95 step/s | 24,484 tok/s | ETA 0h05m16s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.98}
+2026-11-23 00:45:49,168 | INFO | [tapt] ep1 step 1450/3286 | mlm 1.2796 | lr 2.972e-05 | gnorm 3.840 | 6.07 step/s | 22,127 tok/s | ETA 0h05m07s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.98}
+2026-11-23 00:45:57,457 | INFO | [tapt] ep1 step 1500/3286 | mlm 1.2345 | lr 2.891e-05 | gnorm 4.151 | 6.03 step/s | 23,636 tok/s | ETA 0h04m59s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.98}
+2026-11-23 00:46:05,872 | INFO | [tapt] ep1 step 1550/3286 | mlm 1.2110 | lr 2.810e-05 | gnorm 4.361 | 5.94 step/s | 25,243 tok/s | ETA 0h04m50s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.98}
+2026-11-23 00:46:14,298 | INFO | [tapt] ep1 step 1600/3286 | mlm 1.1165 | lr 2.729e-05 | gnorm 4.323 | 5.93 step/s | 24,260 tok/s | ETA 0h04m42s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.98}
+2026-11-23 00:46:29,301 | INFO | [tapt] epoch 1 끝 | train mlm 1.4181 | dev mlm 1.195453 | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.98}
+2026-11-23 00:46:34,482 | INFO | [tapt] ep2 step 1650/3286 | mlm 1.2328 | lr 2.648e-05 | gnorm 4.401 | 40.04 step/s | 23,262 tok/s | ETA 0h04m45s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:46:42,871 | INFO | [tapt] ep2 step 1700/3286 | mlm 1.1901 | lr 2.567e-05 | gnorm 3.711 | 5.96 step/s | 24,104 tok/s | ETA 0h04m36s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:46:51,287 | INFO | [tapt] ep2 step 1750/3286 | mlm 1.3042 | lr 2.486e-05 | gnorm 4.143 | 5.94 step/s | 24,843 tok/s | ETA 0h04m27s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:46:59,582 | INFO | [tapt] ep2 step 1800/3286 | mlm 1.3371 | lr 2.405e-05 | gnorm 4.418 | 6.03 step/s | 23,553 tok/s | ETA 0h04m18s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:47:07,700 | INFO | [tapt] ep2 step 1850/3286 | mlm 1.0873 | lr 2.324e-05 | gnorm 3.482 | 6.16 step/s | 23,720 tok/s | ETA 0h04m09s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:47:16,190 | INFO | [tapt] ep2 step 1900/3286 | mlm 1.2044 | lr 2.243e-05 | gnorm 5.335 | 5.89 step/s | 24,492 tok/s | ETA 0h04m00s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:47:24,523 | INFO | [tapt] ep2 step 1950/3286 | mlm 1.2209 | lr 2.163e-05 | gnorm 3.560 | 6.00 step/s | 23,345 tok/s | ETA 0h03m51s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:47:32,902 | INFO | [tapt] ep2 step 2000/3286 | mlm 1.1465 | lr 2.082e-05 | gnorm 4.729 | 5.97 step/s | 24,206 tok/s | ETA 0h03m42s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:47:41,317 | INFO | [tapt] ep2 step 2050/3286 | mlm 1.0218 | lr 2.001e-05 | gnorm 4.056 | 5.94 step/s | 24,418 tok/s | ETA 0h03m34s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:47:49,906 | INFO | [tapt] ep2 step 2100/3286 | mlm 1.1361 | lr 1.920e-05 | gnorm 3.312 | 5.82 step/s | 24,877 tok/s | ETA 0h03m25s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:47:58,294 | INFO | [tapt] ep2 step 2150/3286 | mlm 1.1979 | lr 1.839e-05 | gnorm 4.846 | 5.96 step/s | 23,453 tok/s | ETA 0h03m16s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:48:06,779 | INFO | [tapt] ep2 step 2200/3286 | mlm 1.1330 | lr 1.758e-05 | gnorm 3.666 | 5.89 step/s | 24,825 tok/s | ETA 0h03m07s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:48:15,100 | INFO | [tapt] ep2 step 2250/3286 | mlm 1.4304 | lr 1.677e-05 | gnorm 3.375 | 6.01 step/s | 24,342 tok/s | ETA 0h02m59s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:48:23,429 | INFO | [tapt] ep2 step 2300/3286 | mlm 1.1774 | lr 1.596e-05 | gnorm 3.887 | 6.00 step/s | 23,612 tok/s | ETA 0h02m50s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:48:31,848 | INFO | [tapt] ep2 step 2350/3286 | mlm 1.1715 | lr 1.515e-05 | gnorm 3.823 | 5.94 step/s | 25,548 tok/s | ETA 0h02m41s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:48:40,219 | INFO | [tapt] ep2 step 2400/3286 | mlm 1.1124 | lr 1.434e-05 | gnorm 3.685 | 5.97 step/s | 24,115 tok/s | ETA 0h02m32s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:48:48,539 | INFO | [tapt] ep2 step 2450/3286 | mlm 0.8724 | lr 1.353e-05 | gnorm 3.763 | 6.01 step/s | 23,457 tok/s | ETA 0h02m24s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:48:56,848 | INFO | [tapt] ep2 step 2500/3286 | mlm 1.1513 | lr 1.272e-05 | gnorm 3.990 | 6.02 step/s | 22,593 tok/s | ETA 0h02m15s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:49:05,216 | INFO | [tapt] ep2 step 2550/3286 | mlm 1.0757 | lr 1.191e-05 | gnorm 4.689 | 5.98 step/s | 23,040 tok/s | ETA 0h02m06s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:49:13,633 | INFO | [tapt] ep2 step 2600/3286 | mlm 1.0083 | lr 1.110e-05 | gnorm 4.540 | 5.94 step/s | 24,464 tok/s | ETA 0h01m58s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.88}
+2026-11-23 00:49:22,020 | INFO | [tapt] ep2 step 2650/3286 | mlm 1.2816 | lr 1.029e-05 | gnorm 3.649 | 5.96 step/s | 23,327 tok/s | ETA 0h01m49s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.89}
+2026-11-23 00:49:30,416 | INFO | [tapt] ep2 step 2700/3286 | mlm 1.0076 | lr 9.485e-06 | gnorm 3.841 | 5.96 step/s | 24,406 tok/s | ETA 0h01m40s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.89}
+2026-11-23 00:49:38,832 | INFO | [tapt] ep2 step 2750/3286 | mlm 1.2681 | lr 8.676e-06 | gnorm 3.535 | 5.94 step/s | 25,357 tok/s | ETA 0h01m32s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.89}
+2026-11-23 00:49:46,972 | INFO | [tapt] ep2 step 2800/3286 | mlm 1.0202 | lr 7.867e-06 | gnorm 3.972 | 6.14 step/s | 24,302 tok/s | ETA 0h01m23s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.89}
+2026-11-23 00:49:55,465 | INFO | [tapt] ep2 step 2850/3286 | mlm 1.1499 | lr 7.057e-06 | gnorm 4.455 | 5.89 step/s | 23,775 tok/s | ETA 0h01m14s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.89}
+2026-11-23 00:50:04,133 | INFO | [tapt] ep2 step 2900/3286 | mlm 1.2250 | lr 6.248e-06 | gnorm 4.593 | 5.77 step/s | 21,991 tok/s | ETA 0h01m06s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.89}
+2026-11-23 00:50:12,583 | INFO | [tapt] ep2 step 2950/3286 | mlm 1.0505 | lr 5.439e-06 | gnorm 5.554 | 5.92 step/s | 22,383 tok/s | ETA 0h00m57s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.9}
+2026-11-23 00:50:20,987 | INFO | [tapt] ep2 step 3000/3286 | mlm 0.9583 | lr 4.629e-06 | gnorm 3.542 | 5.95 step/s | 22,573 tok/s | ETA 0h00m49s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.9}
+2026-11-23 00:50:29,185 | INFO | [tapt] ep2 step 3050/3286 | mlm 1.2390 | lr 3.820e-06 | gnorm 3.336 | 6.10 step/s | 23,683 tok/s | ETA 0h00m40s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.9}
+2026-11-23 00:50:37,263 | INFO | [tapt] ep2 step 3100/3286 | mlm 1.0993 | lr 3.011e-06 | gnorm 4.264 | 6.19 step/s | 25,093 tok/s | ETA 0h00m31s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.9}
+2026-11-23 00:50:45,655 | INFO | [tapt] ep2 step 3150/3286 | mlm 1.1306 | lr 2.201e-06 | gnorm 3.951 | 5.96 step/s | 24,504 tok/s | ETA 0h00m23s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.9}
+2026-11-23 00:50:53,781 | INFO | [tapt] ep2 step 3200/3286 | mlm 1.1779 | lr 1.392e-06 | gnorm 4.991 | 6.15 step/s | 23,141 tok/s | ETA 0h00m14s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.9}
+2026-11-23 00:51:01,977 | INFO | [tapt] ep2 step 3250/3286 | mlm 1.1731 | lr 5.827e-07 | gnorm 3.958 | 6.10 step/s | 23,933 tok/s | ETA 0h00m06s | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.9}
+2026-11-23 00:51:19,051 | INFO | [tapt] epoch 2 끝 | train mlm 1.1596 | dev mlm 1.086334 | {'mem_alloc_gib': 3.78, 'mem_reserved_gib': 11.63, 'mem_peak_gib': 10.9}
+2026-11-23 00:51:30,700 | INFO | [tapt] best epoch 2 dev mlm 1.086334 → <WORK>/ckpt/repro_final/20261123_0041/f1/1_tapt/adapted_model
+2026-11-23 00:51:35,585 | INFO | ==== tapt completed | 0h10m12s

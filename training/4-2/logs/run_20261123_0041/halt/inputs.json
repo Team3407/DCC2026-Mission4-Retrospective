@@ -1,0 +1,10 @@
+{
+  "probs": "<WORK>/ckpt/repro_final/20261123_0041/mix",
+  "auxl": "<LEDGER>/notes/baeksuenang/q8rh_aux/aux_@.npz",
+  "eval_ids_sha256": "58561d6886a10ea22a09447467f7338642fed5c675e09b8c79abb99d20fb8681",
+  "probs_sha256": {
+    "dev.npz": "df78196ff9bd495b7fdcaf32c730ddc61c68f957448198869a015924855ad7ea",
+    "val.npz": "cfb082b6a578f0d3683b15ef57ba771d2a7ee1add9265eee0f2d16d52b4b4696"
+  },
+  "n_features": 99
+}

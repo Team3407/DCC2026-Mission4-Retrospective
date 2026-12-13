@@ -1,0 +1,14 @@
+{
+  "members": {
+    "F1": "<WORK>/ckpt/repro_final/20261123_0041/f1/4_export",
+    "F2": "<WORK>/ckpt/repro_final/20261123_0041/f2/export",
+    "F3": "<WORK>/ckpt/repro_final/20261123_0041/f3b"
+  },
+  "weights": {
+    "F1": 0.5,
+    "F2": 0.2,
+    "F3": 0.3
+  },
+  "combine": "probability weighted mean",
+  "selected_on": "dev"
+}

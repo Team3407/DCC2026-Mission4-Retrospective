@@ -1,0 +1,43 @@
+{
+ "config": {
+  "run_name": "cnu_public_acd_s0_rx",
+  "enhanced_pretrain": false,
+  "foundation": null,
+  "foundation_full": null,
+  "public_backbone": "<DATA>/hf/hub/models--klue--roberta-large/snapshots/28d911204e9022eda172571ca8cc61eaffd942f7",
+  "adapt_workers": 6,
+  "bs": 4,
+  "accum": 4,
+  "pretrain_bs": 8,
+  "pretrain_accum": 2,
+  "workers": 4,
+  "seed": 0,
+  "ledger": "<LEDGER>",
+  "issue": 27,
+  "aut_input": "wideband",
+  "audio_only": false,
+  "variant": "none"
+ },
+ "completed": [
+  "adapt",
+  "bce",
+  "jacc",
+  "evaluation_bce",
+  "ledger_bce",
+  "evaluation_jacc",
+  "ledger_jacc"
+ ],
+ "stage": "evaluation_jacc",
+ "status": "done",
+ "code_refs": {
+  "adapt": "65f3735e8713a5646d9d908e0e572f5cb3abaf0f",
+  "bce": "65f3735e8713a5646d9d908e0e572f5cb3abaf0f",
+  "jacc": "65f3735e8713a5646d9d908e0e572f5cb3abaf0f",
+  "evaluation_bce": "65f3735e8713a5646d9d908e0e572f5cb3abaf0f",
+  "evaluation_jacc": "65f3735e8713a5646d9d908e0e572f5cb3abaf0f"
+ },
+ "exp_ids": {
+  "bce": "261113-dev-jake-kim-cnu-public-acd-s0-rx-bce",
+  "jacc": "261113-dev-jake-kim-cnu-public-acd-s0-rx-jacc"
+ }
+}

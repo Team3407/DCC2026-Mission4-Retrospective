@@ -1,0 +1,8 @@
+2026-11-23 04:53:58,286 | INFO | ==== halt-eval 시작 | run_dir=<WORK>/ckpt/repro_final/20261123_0041/halt
+2026-11-23 04:53:58,286 | INFO | 설정 {"stage": "eval", "probs": "<WORK>/ckpt/repro_final/20261123_0041/mix", "auxl": "<LEDGER>/notes/baeksuenang/q8rh_aux/aux_@.npz", "bag": "6", "iters": "3", "msl": "300", "run_dir": "<WORK>/ckpt/repro_final/20261123_0041/halt", "data_root": "<WORK>/work/m4/data", "train_ids": "<WORK>/reproduce/dcc_m4_repro/splits/fit.txt", "eval_ids": "<WORK>/reproduce/dcc_m4_repro/splits/dev.txt", "overwrite": "False", "log_root": "<WORK>/ckpt/repro_final/20261123_0041"}
+2026-11-23 04:54:00,175 | INFO | dev 통화 2916 시점 89,279 | Validation 통화 3640 시점 111,947 | 특징 99열 | 설정 {'bag': 6, 'iters': 3, 'msl': 300}
+2026-11-23 04:54:00,194 | INFO | 작업 6개(프로세스) × BAG 6(스레드), HGB 스레드 1
+2026-11-23 05:21:51,282 | INFO | dev OOF 4-2 0.5091 | F1 0.6194 | E 0.8219 | 평균 정지 10.34
+2026-11-23 05:21:51,728 | INFO | [save] 최종 정지 모델 → <WORK>/ckpt/repro_final/20261123_0041/halt/halt_model.joblib (HGB 6개)
+2026-11-23 05:21:51,763 | INFO | Validation 4-2 0.5203 | F1 0.6321 | E 0.8231 | 평균 정지 10.37 | 0h27m53s
+2026-11-23 05:21:51,853 | INFO | ==== halt-eval completed | 0h27m53s

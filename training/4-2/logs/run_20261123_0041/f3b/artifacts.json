@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "elapsed_s": 11033.9,
+  "files": {
+    "dev": {
+      "path": "<WORK>/ckpt/repro_final/20261123_0041/f3b/dev.npz",
+      "sha256": "9eaa96997f8213ef5324872f007641fd0679ceed3782f891d794a2bb68c06f34",
+      "bytes": 1443055
+    },
+    "val": {
+      "path": "<WORK>/ckpt/repro_final/20261123_0041/f3b/val.npz",
+      "sha256": "0489154eeaddc4fbfd1abd8c6c3067b3249f84ef15fce5443071ecbb649c0b89",
+      "bytes": 1807413
+    },
+    "adapter": {
+      "path": "<WORK>/ckpt/repro_final/20261123_0041/f3b/lora_ep2/adapter_model.safetensors",
+      "sha256": "6c7704a65f89b6b29b956c3376616986a3f29041cf1619e20b50457a95ba62cf",
+      "bytes": 69780032
+    },
+    "head": {
+      "path": "<WORK>/ckpt/repro_final/20261123_0041/f3b/lora_ep2/head.pt",
+      "sha256": "901d5463debbbe2b40345569b203a27e683c11c997a5194195cd68e5347738e2",
+      "bytes": 75533
+    }
+  }
+}

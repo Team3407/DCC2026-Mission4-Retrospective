@@ -1,0 +1,14 @@
+{
+  "stage": "eval",
+  "probs": "<WORK>/ckpt/repro_final/20261123_0041/mix",
+  "auxl": "<LEDGER>/notes/baeksuenang/q8rh_aux/aux_@.npz",
+  "bag": 6,
+  "iters": 3,
+  "msl": 300,
+  "run_dir": "<WORK>/ckpt/repro_final/20261123_0041/halt",
+  "data_root": "<WORK>/work/m4/data",
+  "train_ids": "<WORK>/reproduce/dcc_m4_repro/splits/fit.txt",
+  "eval_ids": "<WORK>/reproduce/dcc_m4_repro/splits/dev.txt",
+  "overwrite": false,
+  "log_root": "<WORK>/ckpt/repro_final/20261123_0041"
+}

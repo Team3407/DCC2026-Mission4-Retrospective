@@ -1,0 +1,15 @@
+{
+  "stage": "write",
+  "member": [
+    "F1=<WORK>/ckpt/repro_final/20261123_0041/f1/4_export",
+    "F2=<WORK>/ckpt/repro_final/20261123_0041/f2/export",
+    "F3=<WORK>/ckpt/repro_final/20261123_0041/f3b"
+  ],
+  "weights": "0.5,0.2,0.3",
+  "run_dir": "<WORK>/ckpt/repro_final/20261123_0041/mix",
+  "data_root": "<WORK>/work/m4/data",
+  "train_ids": "<WORK>/reproduce/dcc_m4_repro/splits/fit.txt",
+  "eval_ids": "<WORK>/reproduce/dcc_m4_repro/splits/dev.txt",
+  "overwrite": false,
+  "log_root": "<WORK>/ckpt/repro_final/20261123_0041"
+}

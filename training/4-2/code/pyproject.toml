@@ -1,0 +1,41 @@
+[project]
+name = "dcc-m4-repro"
+version = "1.0.0"
+description = "DCC 2026 Mission 4-2 최종 모델 재현 학습 (F1 KLUE · F2 LAAT · F3b Qwen3-1.7B · 정지 분류기)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+# 원 실험 환경(서버 2026-11-23)과 같은 버전으로 고정. torch는 CUDA 12.8 빌드.
+dependencies = [
+    "torch==2.11.0",
+    "transformers==5.22.1",
+    "tokenizers==0.23.3",
+    "safetensors==0.8.0",
+    "accelerate==1.15.0",
+    "peft==0.21.3",
+    "bitsandbytes==0.50.2",      # --aux train(8B NF4)일 때만 사용
+    "huggingface-hub==2.4.0",    # download_models.py
+    "numpy==2.5.4",
+    "pandas==3.1.0",
+    "scipy==1.18.1",
+    "scikit-learn==1.9.1",
+    "joblib==1.6.0",
+    "threadpoolctl==3.7.0",
+]
+
+[dependency-groups]
+dev = ["ruff==0.17.3"]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 200
+target-version = "py312"

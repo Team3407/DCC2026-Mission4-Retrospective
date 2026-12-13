@@ -1,0 +1,478 @@
+[pipeline] adapt <WORK>/.venv/bin/python train_adapt.py --run_name cnu_public_acd_s0_rx_adapt --public_backbone <DATA>/hf/hub/models--klue--roberta-large/snapshots/28d911204e9022eda172571ca8cc61eaffd942f7 --contrastive_weight 0 --epochs 1 --bs 4 --accum 4 --aut_lora 16 --num_workers 6 --seed 0 --resume --aut_input wideband
+<ledger-comment>
+Some weights of RobertaModel were not initialized from the model checkpoint at <DATA>/hf/hub/models--klue--roberta-large/snapshots/28d911204e9022eda172571ca8cc61eaffd942f7 and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3031.51it/s]
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section', 'interleaved'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 4655.90it/s]
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section', 'interleaved'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+{"fit_calls": 26284, "samples": 52568, "steps": 3286, "trainable_m": 400.982272, "lora_m": 11.79648, "fixed_dev_examples": 512}
+<WORK>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:424: UserWarning: This DataLoader will create 6 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+<WORK>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:432: UserWarning: This DataLoader will create 6 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+{"step": 50, "epoch": 1, "loss": 8.728644050061703, "text_loss": 7.848419186472893, "audio_loss": 0.8802248525619507, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 28.454587936401367, "lr": [1.2690355329949238e-06, 2.5380710659898476e-06, 2.5380710659898476e-05], "minutes": 4.266411769390106, "eta_min": 276.1221697149277, "peak_gib": 10.865074157714844}
+{"step": 100, "epoch": 1, "loss": 6.27404519021511, "text_loss": 5.655224739015102, "audio_loss": 0.6188204205036163, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 25.02043342590332, "lr": [2.5380710659898476e-06, 5.076142131979695e-06, 5.076142131979695e-05], "minutes": 5.748634350299835, "eta_min": 183.15149040055275, "peak_gib": 10.88457202911377}
+{"step": 150, "epoch": 1, "loss": 5.5884576866030695, "text_loss": 5.029005548357963, "audio_loss": 0.5594521445035935, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 18.380111694335938, "lr": [3.8071065989847715e-06, 7.614213197969543e-06, 7.614213197969543e-05], "minutes": 7.230265553792318, "eta_min": 151.16075184461806, "peak_gib": 10.88457202911377}
+{"step": 200, "epoch": 1, "loss": 4.966791018843651, "text_loss": 4.415986349210143, "audio_loss": 0.5508046770095825, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 18.931190490722656, "lr": [4.995144059566203e-06, 9.990288119132406e-06, 9.990288119132406e-05], "minutes": 8.722780366738638, "eta_min": 134.59250105877717, "peak_gib": 10.88457202911377}
+{"step": 250, "epoch": 1, "loss": 4.54048070281744, "text_loss": 4.0078683400526645, "audio_loss": 0.5326123510301113, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 21.13723373413086, "lr": [4.914211719002914e-06, 9.828423438005828e-06, 9.828423438005827e-05], "minutes": 10.198525408903757, "eta_min": 123.85089256572724, "peak_gib": 10.88457202911377}
+{"step": 300, "epoch": 1, "loss": 4.692150385379791, "text_loss": 4.15224196266383, "audio_loss": 0.5399084304273128, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 20.52140998840332, "lr": [4.833279378439625e-06, 9.66655875687925e-06, 9.666558756879249e-05], "minutes": 11.681671647230784, "eta_min": 116.27157179543707, "peak_gib": 10.88457202911377}
+{"step": 350, "epoch": 1, "loss": 4.440564057528973, "text_loss": 3.9054734290577473, "audio_loss": 0.5350906361639499, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 18.894914627075195, "lr": [4.752347037876336e-06, 9.504694075752671e-06, 9.504694075752671e-05], "minutes": 13.16431964635849, "eta_min": 110.42983566202436, "peak_gib": 10.88457202911377}
+{"step": 400, "epoch": 1, "loss": 4.515591434538364, "text_loss": 3.9867591070290653, "audio_loss": 0.5288323245942592, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 15.619516372680664, "lr": [4.6714146973130466e-06, 9.342829394626093e-06, 9.342829394626093e-05], "minutes": 14.645667151610057, "eta_min": 105.66848849886655, "peak_gib": 10.964627265930176}
+{"step": 450, "epoch": 1, "loss": 4.521436993181705, "text_loss": 4.000102000255137, "audio_loss": 0.5213349939882755, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 21.895170211791992, "lr": [4.5904823567497574e-06, 9.180964713499515e-06, 9.180964713499514e-05], "minutes": 16.129048705101013, "eta_min": 101.64884917259216, "peak_gib": 10.964627265930176}
+{"step": 500, "epoch": 1, "loss": 4.1831292042136194, "text_loss": 3.674351523593068, "audio_loss": 0.508777691423893, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 25.901485443115234, "lr": [4.509550016186468e-06, 9.019100032372937e-06, 9.019100032372937e-05], "minutes": 17.603845540682475, "eta_min": 98.08862735268275, "peak_gib": 10.964627265930176}
+{"step": 500, "dev_fixed": {"text_loss": 3.6185276395932506, "audio_loss": 0.5203242460383645, "text_correct": 298, "text_count": 837, "audio_count": 1605, "text_examples": 291, "audio_examples": 316, "examples": 512, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "loss": 4.138851885631615, "text_accuracy": 0.35603345280764637, "contrastive_retrieval_accuracy": 0.0}}
+{"step": 550, "epoch": 1, "loss": 3.9822253012657165, "text_loss": 3.469237138759345, "audio_loss": 0.5129881715774536, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 19.071672439575195, "lr": [4.428617675623179e-06, 8.857235351246358e-06, 8.857235351246358e-05], "minutes": 19.699585704008737, "eta_min": 97.99648452030529, "peak_gib": 10.964627265930176}
+{"step": 600, "epoch": 1, "loss": 3.93425417393446, "text_loss": 3.4191180292889474, "audio_loss": 0.5151361514627933, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 18.336149215698242, "lr": [4.34768533505989e-06, 8.69537067011978e-06, 8.69537067011978e-05], "minutes": 21.182116591930388, "eta_min": 94.82527527654172, "peak_gib": 10.964627265930176}
+{"step": 650, "epoch": 1, "loss": 3.668159586787224, "text_loss": 3.162335167210549, "audio_loss": 0.5058244264125824, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 15.250574111938477, "lr": [4.266752994496601e-06, 8.533505988993202e-06, 8.533505988993203e-05], "minutes": 22.661574681599934, "eta_min": 91.90140132414989, "peak_gib": 10.964627265930176}
+{"step": 700, "epoch": 1, "loss": 3.783061391711235, "text_loss": 3.270357825914398, "audio_loss": 0.5127035775780677, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 12.809743881225586, "lr": [4.185820653933312e-06, 8.371641307866624e-06, 8.371641307866624e-05], "minutes": 24.14275315999985, "eta_min": 89.19022810251371, "peak_gib": 10.980804920196533}
+{"step": 750, "epoch": 1, "loss": 3.9252180399000647, "text_loss": 3.422008121907711, "audio_loss": 0.5032098905742168, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 17.723926544189453, "lr": [4.104888313370023e-06, 8.209776626740045e-06, 8.209776626740045e-05], "minutes": 25.62437342007955, "eta_min": 86.64454799109565, "peak_gib": 10.980804920196533}
+{"step": 800, "epoch": 1, "loss": 3.8316110599040987, "text_loss": 3.3323458576574922, "audio_loss": 0.49926519572734834, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 19.306076049804688, "lr": [4.023955972806734e-06, 8.047911945613469e-06, 8.047911945613468e-05], "minutes": 27.113711643218995, "eta_min": 84.25585893130302, "peak_gib": 10.980804920196533}
+{"step": 850, "epoch": 1, "loss": 3.687354833483696, "text_loss": 3.1852912016864865, "audio_loss": 0.5020636422932148, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 16.088809967041016, "lr": [3.943023632243444e-06, 7.886047264486889e-06, 7.886047264486888e-05], "minutes": 28.594253436724344, "eta_min": 81.94776631983589, "peak_gib": 10.980804920196533}
+{"step": 900, "epoch": 1, "loss": 3.63065201073885, "text_loss": 3.1286345464084295, "audio_loss": 0.5020174637436867, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 15.916596412658691, "lr": [3.862091291680155e-06, 7.72418258336031e-06, 7.724182583360311e-05], "minutes": 30.079723918437956, "eta_min": 79.74469029932553, "peak_gib": 10.980804920196533}
+{"step": 950, "epoch": 1, "loss": 3.596727397246286, "text_loss": 3.111327325198799, "audio_loss": 0.4854000724852085, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 19.48773765563965, "lr": [3.7811589511168666e-06, 7.562317902233733e-06, 7.562317902233734e-05], "minutes": 31.559293739000957, "eta_min": 77.60264228874341, "peak_gib": 11.147667407989502}
+{"step": 1000, "epoch": 1, "loss": 3.794891021102667, "text_loss": 3.301572025679052, "audio_loss": 0.49331900104880333, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 10.415387153625488, "lr": [3.700226610553577e-06, 7.400453221107154e-06, 7.400453221107154e-05], "minutes": 33.042583950360616, "eta_min": 75.53534691052437, "peak_gib": 11.147667407989502}
+{"step": 1000, "dev_fixed": {"text_loss": 3.117487408476802, "audio_loss": 0.4969371251667602, "text_correct": 358, "text_count": 837, "audio_count": 1605, "text_examples": 291, "audio_examples": 316, "examples": 512, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "loss": 3.614424533643562, "text_accuracy": 0.42771804062126645, "contrastive_retrieval_accuracy": 0.0}}
+{"step": 1050, "epoch": 1, "loss": 3.6840308091044425, "text_loss": 3.1885183211648838, "audio_loss": 0.4955124931037426, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 14.294191360473633, "lr": [3.6192942699902883e-06, 7.238588539980577e-06, 7.238588539980576e-05], "minutes": 35.15746515194575, "eta_min": 74.86865912357209, "peak_gib": 11.147667407989502}
+{"step": 1100, "epoch": 1, "loss": 3.5204321657121183, "text_loss": 3.043133322689682, "audio_loss": 0.4772988449037075, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 19.765724182128906, "lr": [3.538361929426999e-06, 7.076723858853998e-06, 7.076723858853999e-05], "minutes": 36.640980780124664, "eta_min": 72.81562180486593, "peak_gib": 11.147667407989502}
+{"step": 1150, "epoch": 1, "loss": 3.568181264102459, "text_loss": 3.087245658636093, "audio_loss": 0.4809356017410755, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 20.49277114868164, "lr": [3.4574295888637105e-06, 6.914859177727421e-06, 6.91485917772742e-05], "minutes": 38.121042962869005, "eta_min": 70.80569371190278, "peak_gib": 11.147667407989502}
+{"step": 1200, "epoch": 1, "loss": 3.417395705729723, "text_loss": 2.9322763535240663, "audio_loss": 0.48511936143040657, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 11.387210845947266, "lr": [3.376497248300421e-06, 6.752994496600842e-06, 6.752994496600842e-05], "minutes": 39.60509690443675, "eta_min": 68.84686011887922, "peak_gib": 11.147667407989502}
+{"step": 1250, "epoch": 1, "loss": 3.5736863711476325, "text_loss": 3.0877205203007905, "audio_loss": 0.4859658581018448, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 22.375776290893555, "lr": [3.2955649077371322e-06, 6.5911298154742645e-06, 6.591129815474263e-05], "minutes": 41.08639130592346, "eta_min": 66.92151415908813, "peak_gib": 11.147667407989502}
+{"step": 1300, "epoch": 1, "loss": 3.627703842073679, "text_loss": 3.151532260328531, "audio_loss": 0.4761715805530548, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 18.62214469909668, "lr": [3.214632567173843e-06, 6.429265134347686e-06, 6.429265134347686e-05], "minutes": 42.567047727108005, "eta_min": 65.02935137387422, "peak_gib": 11.147667407989502}
+{"step": 1350, "epoch": 1, "loss": 3.5939094497263433, "text_loss": 3.1174918079935012, "audio_loss": 0.47641765207052233, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 18.032142639160156, "lr": [3.1337002266105536e-06, 6.267400453221107e-06, 6.267400453221108e-05], "minutes": 44.05680484374364, "eta_min": 63.18072161295384, "peak_gib": 11.147667407989502}
+{"step": 1400, "epoch": 1, "loss": 3.363512179404497, "text_loss": 2.878370439005084, "audio_loss": 0.48514174669981003, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 20.89552116394043, "lr": [3.052767886047265e-06, 6.10553577209453e-06, 6.105535772094529e-05], "minutes": 45.54283955494563, "eta_min": 61.35271100044818, "peak_gib": 11.147667407989502}
+{"step": 1450, "epoch": 1, "loss": 3.3562785474956036, "text_loss": 2.8956639405572786, "audio_loss": 0.46061459973454477, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 33.65748596191406, "lr": [2.9718355454839757e-06, 5.9436710909679515e-06, 5.943671090967952e-05], "minutes": 47.017164238293965, "eta_min": 59.533457614832905, "peak_gib": 11.147667407989502}
+{"step": 1500, "epoch": 1, "loss": 3.4241554322838783, "text_loss": 2.948311408148147, "audio_loss": 0.47584403231739997, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 16.91106605529785, "lr": [2.8909032049206866e-06, 5.781806409841373e-06, 5.7818064098413725e-05], "minutes": 48.49871734778086, "eta_min": 57.74580612209108, "peak_gib": 11.147667407989502}
+{"step": 1500, "dev_fixed": {"text_loss": 2.8514331993598914, "audio_loss": 0.48089428198865697, "text_correct": 392, "text_count": 837, "audio_count": 1605, "text_examples": 291, "audio_examples": 316, "examples": 512, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "loss": 3.3323274813485484, "text_accuracy": 0.46833930704898447, "contrastive_retrieval_accuracy": 0.0}}
+{"step": 1550, "epoch": 1, "loss": 3.3034880331158636, "text_loss": 2.82762453162577, "audio_loss": 0.4758635024726391, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 14.04453182220459, "lr": [2.8099708643573975e-06, 5.619941728714795e-06, 5.6199417287147946e-05], "minutes": 50.59844973882039, "eta_min": 56.67026370747884, "peak_gib": 11.147667407989502}
+{"step": 1600, "epoch": 1, "loss": 3.1639165261387827, "text_loss": 2.69236699804198, "audio_loss": 0.4715495343506336, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 23.100038528442383, "lr": [2.7290385237941088e-06, 5.4580770475882175e-06, 5.4580770475882174e-05], "minutes": 52.083523972829184, "eta_min": 54.883013386368745, "peak_gib": 11.147667407989502}
+{"step": 1650, "epoch": 1, "loss": 3.2362492199242117, "text_loss": 2.7630781774153004, "audio_loss": 0.4731710448861122, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 27.5836238861084, "lr": [2.6481061832308192e-06, 5.2962123664616384e-06, 5.296212366461638e-05], "minutes": 53.57352080345154, "eta_min": 53.118957596634374, "peak_gib": 11.147667407989502}
+{"step": 1700, "epoch": 1, "loss": 3.117993836551905, "text_loss": 2.6577532016916665, "audio_loss": 0.46024062886834144, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 16.23133087158203, "lr": [2.56717384266753e-06, 5.13434768533506e-06, 5.13434768533506e-05], "minutes": 55.04940096537272, "eta_min": 51.35785290063596, "peak_gib": 11.147667407989502}
+{"step": 1750, "epoch": 1, "loss": 3.174877910465002, "text_loss": 2.708837219560519, "audio_loss": 0.46604068860411646, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 16.697307586669922, "lr": [2.486241502104241e-06, 4.972483004208482e-06, 4.9724830042084816e-05], "minutes": 56.53203372557958, "eta_min": 49.618973601422994, "peak_gib": 11.147667407989502}
+{"step": 1800, "epoch": 1, "loss": 2.987320472896099, "text_loss": 2.525810553310439, "audio_loss": 0.46150992438197136, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 14.277091979980469, "lr": [2.405309161540952e-06, 4.810618323081904e-06, 4.810618323081904e-05], "minutes": 58.01083858410517, "eta_min": 47.8911700755446, "peak_gib": 11.147667407989502}
+{"step": 1850, "epoch": 1, "loss": 3.2109886196255686, "text_loss": 2.7449627604009583, "audio_loss": 0.4660258582234383, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 26.538162231445312, "lr": [2.324376820977663e-06, 4.648753641955326e-06, 4.648753641955326e-05], "minutes": 59.49159309069316, "eta_min": 46.17833928553263, "peak_gib": 11.147667407989502}
+{"step": 1900, "epoch": 1, "loss": 3.0027484938502313, "text_loss": 2.5353613442275673, "audio_loss": 0.4673871497809887, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 20.26822853088379, "lr": [2.2434444804143736e-06, 4.486888960828747e-06, 4.486888960828747e-05], "minutes": 60.9731960773468, "eta_min": 44.47834198063298, "peak_gib": 11.147667407989502}
+{"step": 1950, "epoch": 1, "loss": 3.0052794052660463, "text_loss": 2.5471628248505294, "audio_loss": 0.45811657518148424, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 21.7759952545166, "lr": [2.1625121398510844e-06, 4.325024279702169e-06, 4.325024279702169e-05], "minutes": 62.4551503499349, "eta_min": 42.789785060263085, "peak_gib": 11.147667407989502}
+{"step": 2000, "epoch": 1, "loss": 3.042799159437418, "text_loss": 2.5804929057508708, "audio_loss": 0.4623062467575073, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 18.393291473388672, "lr": [2.0815797992877957e-06, 4.1631595985755915e-06, 4.163159598575591e-05], "minutes": 63.93764888445536, "eta_min": 41.1119082327048, "peak_gib": 11.147667407989502}
+{"step": 2000, "dev_fixed": {"text_loss": 2.7489667818001458, "audio_loss": 0.4654674167874493, "text_correct": 422, "text_count": 837, "audio_count": 1605, "text_examples": 291, "audio_examples": 316, "examples": 512, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "loss": 3.214434198587595, "text_accuracy": 0.5041816009557945, "contrastive_retrieval_accuracy": 0.0}}
+{"step": 2050, "epoch": 1, "loss": 2.8102224086225034, "text_loss": 2.354430739202071, "audio_loss": 0.4557916687428951, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 12.8291654586792, "lr": [2.0006474587245066e-06, 4.001294917449013e-06, 4.001294917449013e-05], "minutes": 66.03838288386663, "eta_min": 39.8163128021752, "peak_gib": 11.147667407989502}
+{"step": 2100, "epoch": 1, "loss": 2.884999320805073, "text_loss": 2.4212674841238186, "audio_loss": 0.46373183593153955, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 20.891508102416992, "lr": [1.919715118161217e-06, 3.839430236322434e-06, 3.839430236322434e-05], "minutes": 67.52487310171128, "eta_min": 38.13547595172837, "peak_gib": 11.147667407989502}
+{"step": 2150, "epoch": 1, "loss": 3.1347357186675073, "text_loss": 2.6855125153181145, "audio_loss": 0.44922319933772087, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 21.681842803955078, "lr": [1.8387827775979284e-06, 3.6775655551958567e-06, 3.677565555195856e-05], "minutes": 69.00659390290578, "eta_min": 36.46115845288417, "peak_gib": 11.147667407989502}
+{"step": 2200, "epoch": 1, "loss": 2.7310193341970446, "text_loss": 2.2831386506697164, "audio_loss": 0.4478806845843792, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 16.665380477905273, "lr": [1.7578504370346392e-06, 3.5157008740692785e-06, 3.515700874069278e-05], "minutes": 70.4796001871427, "eta_min": 34.79129354692589, "peak_gib": 11.147667407989502}
+{"step": 2250, "epoch": 1, "loss": 2.999465896487236, "text_loss": 2.550141374533996, "audio_loss": 0.4493245202302933, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 31.431453704833984, "lr": [1.6769180964713499e-06, 3.3538361929426998e-06, 3.3538361929427e-05], "minutes": 71.95772337118784, "eta_min": 33.1325339611336, "peak_gib": 11.147667407989502}
+{"step": 2300, "epoch": 1, "loss": 2.9897874699532987, "text_loss": 2.536790503161028, "audio_loss": 0.45299697399139405, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 21.487459182739258, "lr": [1.595985755908061e-06, 3.191971511816122e-06, 3.191971511816122e-05], "minutes": 73.43856156667074, "eta_min": 31.482792045537977, "peak_gib": 11.147667407989502}
+{"step": 2350, "epoch": 1, "loss": 3.2383533760905268, "text_loss": 2.7730702587403355, "audio_loss": 0.46528310716152194, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 31.332324981689453, "lr": [1.5150534153447718e-06, 3.0301068306895437e-06, 3.0301068306895435e-05], "minutes": 74.9255091269811, "eta_min": 29.842670869299706, "peak_gib": 11.147667407989502}
+{"step": 2400, "epoch": 1, "loss": 3.097342453747988, "text_loss": 2.646752622150816, "audio_loss": 0.45058983519673346, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 16.729494094848633, "lr": [1.434121074781483e-06, 2.868242149562966e-06, 2.8682421495629656e-05], "minutes": 76.41251661777497, "eta_min": 28.208954051395256, "peak_gib": 11.147667407989502}
+{"step": 2450, "epoch": 1, "loss": 2.8974479272961617, "text_loss": 2.457682462541852, "audio_loss": 0.4397654697299004, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 8.457263946533203, "lr": [1.3531887342181938e-06, 2.7063774684363876e-06, 2.7063774684363874e-05], "minutes": 77.89759548107783, "eta_min": 26.58056727435962, "peak_gib": 11.147667407989502}
+{"step": 2500, "epoch": 1, "loss": 2.7816060128808022, "text_loss": 2.3186539172241463, "audio_loss": 0.46295210495591166, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 19.98417091369629, "lr": [1.2722563936549045e-06, 2.544512787309809e-06, 2.544512787309809e-05], "minutes": 79.38646555344263, "eta_min": 24.959104770002362, "peak_gib": 11.147667407989502}
+{"step": 2500, "dev_fixed": {"text_loss": 2.5875151855198992, "audio_loss": 0.4597457569045357, "text_correct": 428, "text_count": 837, "audio_count": 1605, "text_examples": 291, "audio_examples": 316, "examples": 512, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "loss": 3.047260942424435, "text_accuracy": 0.5113500597371565, "contrastive_retrieval_accuracy": 0.0}}
+{"step": 2550, "epoch": 1, "loss": 2.983813661634922, "text_loss": 2.54687149469275, "audio_loss": 0.4369421873986721, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 18.105525970458984, "lr": [1.1913240530916155e-06, 2.382648106183231e-06, 2.382648106183231e-05], "minutes": 81.47664019664128, "eta_min": 23.51639497440313, "peak_gib": 11.147667407989502}
+{"step": 2600, "epoch": 1, "loss": 2.9341283145546915, "text_loss": 2.4964743472402917, "audio_loss": 0.4376539796590805, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 19.9254093170166, "lr": [1.1103917125283264e-06, 2.220783425056653e-06, 2.220783425056653e-05], "minutes": 82.95463035901388, "eta_min": 21.8872601639552, "peak_gib": 11.147667407989502}
+{"step": 2650, "epoch": 1, "loss": 3.0963857801258565, "text_loss": 2.6495080366544426, "audio_loss": 0.44687774196267127, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 18.65548324584961, "lr": [1.0294593719650373e-06, 2.0589187439300746e-06, 2.0589187439300743e-05], "minutes": 84.43515447775523, "eta_min": 20.264437074661256, "peak_gib": 11.147667407989502}
+{"step": 2700, "epoch": 1, "loss": 2.955093220025301, "text_loss": 2.5026760636316614, "audio_loss": 0.4524171547591686, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 25.732158660888672, "lr": [9.485270314017482e-07, 1.8970540628034963e-06, 1.8970540628034964e-05], "minutes": 85.91984729766845, "eta_min": 18.647789080160635, "peak_gib": 11.147667407989502}
+{"step": 2750, "epoch": 1, "loss": 3.0186566644907, "text_loss": 2.5736981085222213, "audio_loss": 0.4449585625529289, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 13.800936698913574, "lr": [8.675946908384591e-07, 1.7351893816769183e-06, 1.735189381676918e-05], "minutes": 87.39588408867517, "eta_min": 17.03425231691996, "peak_gib": 11.147667407989502}
+{"step": 2800, "epoch": 1, "loss": 2.969619008600712, "text_loss": 2.521842607948929, "audio_loss": 0.4477764032781124, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 27.388051986694336, "lr": [7.8666235027517e-07, 1.57332470055034e-06, 1.57332470055034e-05], "minutes": 88.87847304741541, "eta_min": 15.426763536087103, "peak_gib": 11.147667407989502}
+{"step": 2850, "epoch": 1, "loss": 2.84983812071383, "text_loss": 2.399091500514187, "audio_loss": 0.45074662044644354, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 18.96858024597168, "lr": [7.057300097118809e-07, 1.4114600194237618e-06, 1.4114600194237618e-05], "minutes": 90.36102170149485, "eta_min": 13.823651039246231, "peak_gib": 11.147667407989502}
+{"step": 2900, "epoch": 1, "loss": 3.0083965465426443, "text_loss": 2.5628278891462832, "audio_loss": 0.44556867361068725, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 19.549076080322266, "lr": [6.247976691485919e-07, 1.2495953382971837e-06, 1.2495953382971837e-05], "minutes": 91.84058657884597, "eta_min": 12.224298765322258, "peak_gib": 11.147667407989502}
+{"step": 2950, "epoch": 1, "loss": 2.861734884083271, "text_loss": 2.418525334703736, "audio_loss": 0.4432095529139042, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 14.939855575561523, "lr": [5.438653285853027e-07, 1.0877306571706055e-06, 1.0877306571706055e-05], "minutes": 93.31721776326498, "eta_min": 10.62867293846001, "peak_gib": 11.147667407989502}
+{"step": 3000, "epoch": 1, "loss": 2.921403773277998, "text_loss": 2.4783202522434293, "audio_loss": 0.44308351904153825, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 13.69192123413086, "lr": [4.629329880220136e-07, 9.258659760440272e-07, 9.258659760440272e-06], "minutes": 94.80284470717112, "eta_min": 9.037871195416981, "peak_gib": 11.147667407989502}
+{"step": 3000, "dev_fixed": {"text_loss": 2.4966859734870006, "audio_loss": 0.4506899233483061, "text_correct": 452, "text_count": 837, "audio_count": 1605, "text_examples": 291, "audio_examples": 316, "examples": 512, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "loss": 2.9473758968353065, "text_accuracy": 0.5400238948626045, "contrastive_retrieval_accuracy": 0.0}}
+{"step": 3050, "epoch": 1, "loss": 2.805420817732811, "text_loss": 2.357847463628277, "audio_loss": 0.4475733582675457, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 13.50037670135498, "lr": [3.820006474587246e-07, 7.640012949174492e-07, 7.640012949174491e-06], "minutes": 96.90488192637761, "eta_min": 7.498213814631186, "peak_gib": 11.147667407989502}
+{"step": 3100, "epoch": 1, "loss": 2.837351134866476, "text_loss": 2.381656367140822, "audio_loss": 0.4556947736442089, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 21.488786697387695, "lr": [3.0106830689543546e-07, 6.021366137908709e-07, 6.021366137908709e-06], "minutes": 98.39365641673406, "eta_min": 5.903619385004044, "peak_gib": 11.147667407989502}
+{"step": 3150, "epoch": 1, "loss": 2.5231303986907005, "text_loss": 2.087851575877867, "audio_loss": 0.4352788259088993, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 10.933014869689941, "lr": [2.2013596633214636e-07, 4.402719326642927e-07, 4.402719326642927e-06], "minutes": 99.87032949924469, "eta_min": 4.311861845046755, "peak_gib": 11.147667407989502}
+{"step": 3200, "epoch": 1, "loss": 2.5881795051693914, "text_loss": 2.147637097109109, "audio_loss": 0.4405424116551876, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 12.05582046508789, "lr": [1.3920362576885726e-07, 2.784072515377145e-07, 2.784072515377145e-06], "minutes": 101.35414481560389, "eta_min": 2.7238926419193548, "peak_gib": 11.147667407989502}
+{"step": 3250, "epoch": 1, "loss": 2.5090342389047144, "text_loss": 2.053360028215684, "audio_loss": 0.4556742116808891, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 12.475152015686035, "lr": [5.8271285205568154e-08, 1.1654257041113631e-07, 1.165425704111363e-06], "minutes": 102.84375473658244, "eta_min": 1.139192360159067, "peak_gib": 11.147667407989502}
+{"step": 3286, "epoch": 1, "loss": 2.6824819873756085, "text_loss": 2.236951623862924, "audio_loss": 0.4455303713469438, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "grad_norm": 22.066789627075195, "lr": [0.0, 0.0, 0.0], "minutes": 103.89474264780681, "eta_min": 0.0, "peak_gib": 11.147667407989502}
+{"step": 3286, "dev_fixed": {"text_loss": 2.489317858950123, "audio_loss": 0.44951126290650306, "text_correct": 452, "text_count": 837, "audio_count": 1605, "text_examples": 291, "audio_examples": 316, "examples": 512, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "loss": 2.938829121856626, "text_accuracy": 0.5400238948626045, "contrastive_retrieval_accuracy": 0.0}}
+{"selected_step": 3286, "dev_full": {"text_loss": 2.4608805421623234, "audio_loss": 0.44950681885517396, "text_correct": 5037, "text_count": 9292, "audio_count": 17772, "text_examples": 3455, "audio_examples": 3526, "examples": 5832, "contrastive_anchor_count": 0, "contrastive_retrieval_correct": 0, "contrastive_retrieval_count": 0, "contrastive_group_count": 0, "contrastive_duplicate_group_count": 0, "contrastive_loss": 0.0, "contrastive_weighted_loss": 0.0, "loss": 2.9103873610174973, "text_accuracy": 0.5420792079207921, "contrastive_retrieval_accuracy": 0.0}}
+{"done": true, "step": 3286, "selected_step": 3286, "minutes": 108.43812066316605}
+<ledger-comment>
+[pipeline] bce <WORK>/.venv/bin/python train_xattn.py --run_name cnu_public_acd_s0_rx_bce --adapt_init <WORK>/public-roberta-acd/output/cnu_public_acd_s0_rx_adapt/classifier.pt --epochs 2 --lr 1e-05 --loss bce --audio_mode aligned --scope full --aut_shared_final --block_causal --xattn_checkpoint --aut_lora 16 --head_type accum --accum_dim 512 --pos_weight_power 0.5 --head_lr_mult 10 --select_dev --sam 0.05 --bs 4 --accum 4 --num_workers 4 --seed 0 --save_every 500 --log_every 100 --resume --aut_input wideband --public_backbone <DATA>/hf/hub/models--klue--roberta-large/snapshots/28d911204e9022eda172571ca8cc61eaffd942f7
+<ledger-comment>
+[data] fit calls 26284, audio aligned, head accum
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3034.32it/s]
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section', 'interleaved', 'mrope_interleaved'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+`torch_dtype` is deprecated! Use `dtype` instead!
+[adapt_init] <WORK>/public-roberta-acd/output/cnu_public_acd_s0_rx_adapt/classifier.pt, source head cls, step 3286, transferred head False
+[model] new params 52.2M (audio-encoder LoRA 11.80M), steps 3286, SAM 0.05, loss bce, pos_weight [2.1527419090270996, 2.355782985687256, 3.0066134929656982, 1.8199964761734009, 1.8996847867965698, 2.7252633571624756, 2.7786033153533936, 2.121838331222534, 2.537630796432495]
+<WORK>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:424: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+<WORK>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:432: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+{"step": 100, "epoch": 1, "samples": 1600, "loss": 0.7548435139656067, "lr": 5.076142131979695e-06, "samples_per_s": 3.388173402305157, "eta_min": 250.75458045387268, "peak_gib": 11.94184398651123, "branch_norms": {"xattn0": [2.8264, 5.9054], "xattn1": [2.9555, 6.0467], "xattn2": [3.0428, 5.9047]}}
+{"step": 200, "epoch": 1, "samples": 3200, "loss": 0.7223894168436528, "lr": 9.990288119132406e-06, "samples_per_s": 3.3686232416088866, "eta_min": 244.29366964181264, "peak_gib": 11.94184398651123, "branch_norms": {"xattn0": [2.8287, 5.9085], "xattn1": [2.958, 6.0518], "xattn2": [3.0448, 5.9092]}}
+{"step": 300, "epoch": 1, "samples": 4800, "loss": 0.6208285425603389, "lr": 9.66655875687925e-06, "samples_per_s": 3.3757543872355518, "eta_min": 235.87814020993974, "peak_gib": 12.156458377838135, "branch_norms": {"xattn0": [2.8281, 5.9172], "xattn1": [2.9568, 6.0615], "xattn2": [3.0429, 5.9186]}}
+{"step": 400, "epoch": 1, "samples": 6400, "loss": 0.5625067539140582, "lr": 9.342829394626093e-06, "samples_per_s": 3.3652165502421476, "eta_min": 228.6925636166334, "peak_gib": 12.156458377838135, "branch_norms": {"xattn0": [2.8277, 5.9215], "xattn1": [2.9556, 6.0658], "xattn2": [3.0396, 5.9226]}}
+{"step": 500, "epoch": 1, "samples": 8000, "loss": 0.5472606971859932, "lr": 9.019100032372937e-06, "samples_per_s": 3.34632804901885, "eta_min": 222.01449542616209, "peak_gib": 12.196072101593018, "branch_norms": {"xattn0": [2.8278, 5.9256], "xattn1": [2.9553, 6.069], "xattn2": [3.039, 5.9271]}}
+{"step": 600, "epoch": 1, "samples": 9600, "loss": 0.5285109260305763, "lr": 8.69537067011978e-06, "samples_per_s": 3.3575158213766625, "eta_min": 213.33232805824278, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8281, 5.9281], "xattn1": [2.9543, 6.0718], "xattn2": [3.0374, 5.9296]}}
+{"step": 700, "epoch": 1, "samples": 11200, "loss": 0.5264490519091487, "lr": 8.371641307866624e-06, "samples_per_s": 3.3559289539364374, "eta_min": 205.48706765413283, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.829, 5.9308], "xattn1": [2.9546, 6.0748], "xattn2": [3.0376, 5.9336]}}
+{"step": 800, "epoch": 1, "samples": 12800, "loss": 0.5175369465351105, "lr": 8.047911945613469e-06, "samples_per_s": 3.3530768073279864, "eta_min": 197.70896147816381, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8292, 5.9328], "xattn1": [2.9541, 6.0768], "xattn2": [3.0365, 5.9363]}}
+{"step": 900, "epoch": 1, "samples": 14400, "loss": 0.5315675990283489, "lr": 7.72418258336031e-06, "samples_per_s": 3.356585249973283, "eta_min": 189.55772586789837, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8281, 5.9354], "xattn1": [2.953, 6.0785], "xattn2": [3.0361, 5.9381]}}
+{"step": 1000, "epoch": 1, "samples": 16000, "loss": 0.5130438716709613, "lr": 7.400453221107154e-06, "samples_per_s": 3.3519350627521627, "eta_min": 181.86509839468002, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.829, 5.9376], "xattn1": [2.9531, 6.0797], "xattn2": [3.036, 5.9392]}}
+{"step": 1100, "epoch": 1, "samples": 17600, "loss": 0.521264866515994, "lr": 7.076723858853998e-06, "samples_per_s": 3.3545418280541974, "eta_min": 173.77435227017693, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8294, 5.9398], "xattn1": [2.9535, 6.081], "xattn2": [3.0354, 5.9409]}}
+{"step": 1200, "epoch": 1, "samples": 19200, "loss": 0.4973039338365197, "lr": 6.752994496600842e-06, "samples_per_s": 3.3558208649190933, "eta_min": 165.76172836927572, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8294, 5.941], "xattn1": [2.953, 6.0824], "xattn2": [3.0338, 5.943]}}
+{"step": 1300, "epoch": 1, "samples": 20800, "loss": 0.5124153720028698, "lr": 6.429265134347686e-06, "samples_per_s": 3.3557763894877746, "eta_min": 157.81742837783005, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8287, 5.9427], "xattn1": [2.9522, 6.084], "xattn2": [3.0326, 5.9443]}}
+{"step": 1400, "epoch": 1, "samples": 22400, "loss": 0.5117067428678275, "lr": 6.10553577209453e-06, "samples_per_s": 3.355822715983491, "eta_min": 149.8688625408922, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8295, 5.9434], "xattn1": [2.9525, 6.0851], "xattn2": [3.0335, 5.9448]}}
+{"step": 1500, "epoch": 1, "samples": 24000, "loss": 0.5150279549136758, "lr": 5.781806409841373e-06, "samples_per_s": 3.3477487889749087, "eta_min": 142.26475661350358, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.83, 5.9447], "xattn1": [2.9518, 6.0865], "xattn2": [3.0333, 5.9462]}}
+{"step": 1600, "epoch": 1, "samples": 25600, "loss": 0.5137122825905681, "lr": 5.4580770475882175e-06, "samples_per_s": 3.35157547258307, "eta_min": 134.1458677203804, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8307, 5.9462], "xattn1": [2.9519, 6.0875], "xattn2": [3.0336, 5.9476]}}
+{"dev_selection": 0.46652037890757936, "dev_empty_prediction_fraction": 0.22502492187412493, "dev_prefixes": 89279, "step": 1643, "epoch": 1}
+{"epoch_done": 1, "step": 1643}
+{"step": 1700, "epoch": 2, "samples": 27196, "loss": 0.5002816980580489, "lr": 5.13434768533506e-06, "samples_per_s": 3.2252002572580625, "eta_min": 131.1146916546541, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8306, 5.9477], "xattn1": [2.9517, 6.0885], "xattn2": [3.033, 5.9486]}}
+{"step": 1800, "epoch": 2, "samples": 28796, "loss": 0.4881661210209131, "lr": 4.810618323081904e-06, "samples_per_s": 3.232287503067615, "eta_min": 122.5793278764972, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8315, 5.9486], "xattn1": [2.9527, 6.0888], "xattn2": [3.0342, 5.949]}}
+{"step": 1900, "epoch": 2, "samples": 30396, "loss": 0.48560087956488135, "lr": 4.486888960828747e-06, "samples_per_s": 3.241135326395986, "eta_min": 114.01911096133684, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8311, 5.9492], "xattn1": [2.9529, 6.0896], "xattn2": [3.0339, 5.9496]}}
+{"step": 2000, "epoch": 2, "samples": 31996, "loss": 0.48265897247940304, "lr": 4.1631595985755915e-06, "samples_per_s": 3.243145208106108, "eta_min": 105.7277564413786, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8312, 5.95], "xattn1": [2.9531, 6.0901], "xattn2": [3.0344, 5.9504]}}
+{"step": 2100, "epoch": 2, "samples": 33596, "loss": 0.48187222354114057, "lr": 3.839430236322434e-06, "samples_per_s": 3.2483977194669107, "eta_min": 97.34922973807275, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8319, 5.9509], "xattn1": [2.954, 6.0908], "xattn2": [3.0348, 5.9509]}}
+{"step": 2200, "epoch": 2, "samples": 35196, "loss": 0.47698197029531003, "lr": 3.5157008740692785e-06, "samples_per_s": 3.2537592221721825, "eta_min": 88.99462779417905, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8322, 5.9516], "xattn1": [2.9543, 6.0915], "xattn2": [3.0349, 5.9512]}}
+{"step": 2300, "epoch": 2, "samples": 36796, "loss": 0.48341095842421056, "lr": 3.191971511816122e-06, "samples_per_s": 3.2602070681262103, "eta_min": 80.64050783568534, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8327, 5.9519], "xattn1": [2.9541, 6.0921], "xattn2": [3.0345, 5.9517]}}
+{"step": 2400, "epoch": 2, "samples": 38396, "loss": 0.4876078098267317, "lr": 2.868242149562966e-06, "samples_per_s": 3.265476982972781, "eta_min": 72.34534396885832, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8333, 5.9521], "xattn1": [2.9543, 6.0924], "xattn2": [3.0354, 5.9522]}}
+{"step": 2500, "epoch": 2, "samples": 39996, "loss": 0.49441864255815743, "lr": 2.544512787309809e-06, "samples_per_s": 3.26791531050274, "eta_min": 64.13233516989708, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8339, 5.9529], "xattn1": [2.9546, 6.093], "xattn2": [3.0359, 5.9527]}}
+{"step": 2600, "epoch": 2, "samples": 41596, "loss": 0.4828967792913318, "lr": 2.220783425056653e-06, "samples_per_s": 3.2723884306826805, "eta_min": 55.89670892204688, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8342, 5.9532], "xattn1": [2.9547, 6.0934], "xattn2": [3.0363, 5.9531]}}
+{"step": 2700, "epoch": 2, "samples": 43196, "loss": 0.4906937536224723, "lr": 1.8970540628034963e-06, "samples_per_s": 3.2749081874389008, "eta_min": 47.71193223986508, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8344, 5.9536], "xattn1": [2.955, 6.0936], "xattn2": [3.0364, 5.9534]}}
+{"step": 2800, "epoch": 2, "samples": 44796, "loss": 0.47544108774513005, "lr": 1.57332470055034e-06, "samples_per_s": 3.278975348990453, "eta_min": 39.52101335904428, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8345, 5.954], "xattn1": [2.955, 6.0939], "xattn2": [3.0367, 5.9539]}}
+{"step": 2900, "epoch": 2, "samples": 46396, "loss": 0.4969291782006621, "lr": 1.2495953382971837e-06, "samples_per_s": 3.282022205265744, "eta_min": 31.36007416554977, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8346, 5.9541], "xattn1": [2.9552, 6.0939], "xattn2": [3.0368, 5.954]}}
+{"step": 3000, "epoch": 2, "samples": 47996, "loss": 0.48921644151210786, "lr": 9.258659760440272e-07, "samples_per_s": 3.283111824979423, "eta_min": 23.2280577624215, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8348, 5.9542], "xattn1": [2.9553, 6.094], "xattn2": [3.0368, 5.9541]}}
+{"step": 3100, "epoch": 2, "samples": 49596, "loss": 0.4919575512781739, "lr": 6.021366137908709e-07, "samples_per_s": 3.2858273232675326, "eta_min": 15.09391551065445, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8348, 5.9542], "xattn1": [2.9554, 6.0941], "xattn2": [3.0368, 5.9543]}}
+{"step": 3200, "epoch": 2, "samples": 51196, "loss": 0.4819065169245005, "lr": 2.784072515377145e-07, "samples_per_s": 3.2905266805579596, "eta_min": 6.968957827376823, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8349, 5.9543], "xattn1": [2.9554, 6.0941], "xattn2": [3.0369, 5.9543]}}
+{"step": 3286, "epoch": 2, "samples": 52568, "loss": 0.49060987388036514, "lr": 0.0, "samples_per_s": 3.2927177845360887, "eta_min": 0.0, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8349, 5.9543], "xattn1": [2.9553, 6.0942], "xattn2": [3.0369, 5.9543]}}
+{"dev_selection": 0.48284885701738606, "dev_empty_prediction_fraction": 0.19819890455762273, "dev_prefixes": 89279, "step": 3286, "epoch": 2}
+{"done": true, "step": 3286, "best_dev_selection": 0.48284885701738606, "minutes": 271.63694132169087}
+<ledger-comment>
+[pipeline] jacc <WORK>/.venv/bin/python train_xattn.py --run_name cnu_public_acd_s0_rx_jacc --adapt_init <WORK>/public-roberta-acd/output/cnu_public_acd_s0_rx_bce/final.pt --epochs 1 --lr 5e-06 --loss bce_jacc --bce_w 0.3 --jacc_w 1 --audio_mode aligned --scope full --aut_shared_final --block_causal --xattn_checkpoint --aut_lora 16 --head_type accum --accum_dim 512 --pos_weight_power 0.5 --head_lr_mult 10 --select_dev --sam 0.05 --bs 4 --accum 4 --num_workers 4 --seed 0 --save_every 500 --log_every 100 --resume --aut_input wideband --public_backbone <DATA>/hf/hub/models--klue--roberta-large/snapshots/28d911204e9022eda172571ca8cc61eaffd942f7
+<ledger-comment>
+[data] fit calls 26284, audio aligned, head accum
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3125.41it/s]
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_interleaved', 'interleaved', 'mrope_section'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+`torch_dtype` is deprecated! Use `dtype` instead!
+[adapt_init] <WORK>/public-roberta-acd/output/cnu_public_acd_s0_rx_bce/final.pt, source head accum, step 3286, transferred head True
+[model] new params 52.2M (audio-encoder LoRA 11.80M), steps 1643, SAM 0.05, loss bce_jacc, pos_weight [2.1527419090270996, 2.355782985687256, 3.0066134929656982, 1.8199964761734009, 1.8996847867965698, 2.7252633571624756, 2.7786033153533936, 2.121838331222534, 2.537630796432495]
+<WORK>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:424: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+<WORK>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:432: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+{"step": 100, "epoch": 1, "samples": 1600, "loss": 0.787479521036148, "lr": 4.9935275080906156e-06, "samples_per_s": 3.352174191574032, "eta_min": 122.7462068352302, "peak_gib": 11.94184398651123, "branch_norms": {"xattn0": [2.835, 5.955], "xattn1": [2.9555, 6.0954], "xattn2": [3.0362, 5.955]}}
+{"step": 200, "epoch": 1, "samples": 3200, "loss": 0.7430496926978231, "lr": 4.66990291262136e-06, "samples_per_s": 3.3469204636708394, "eta_min": 114.97136074095964, "peak_gib": 11.94184398651123, "branch_norms": {"xattn0": [2.8358, 5.9565], "xattn1": [2.9555, 6.0964], "xattn2": [3.0363, 5.9562]}}
+{"step": 300, "epoch": 1, "samples": 4800, "loss": 0.7269791138917208, "lr": 4.346278317152104e-06, "samples_per_s": 3.3594193006228963, "eta_min": 106.6057259559499, "peak_gib": 12.156458377838135, "branch_norms": {"xattn0": [2.8357, 5.9569], "xattn1": [2.956, 6.0973], "xattn2": [3.0367, 5.9568]}}
+{"step": 400, "epoch": 1, "samples": 6400, "loss": 0.7161032636463642, "lr": 4.022653721682848e-06, "samples_per_s": 3.3497790807446552, "eta_min": 98.95179911177358, "peak_gib": 12.156458377838135, "branch_norms": {"xattn0": [2.8358, 5.9573], "xattn1": [2.956, 6.0981], "xattn2": [3.0367, 5.9573]}}
+{"step": 500, "epoch": 1, "samples": 8000, "loss": 0.7147458761557937, "lr": 3.6990291262135925e-06, "samples_per_s": 3.3316469433577134, "eta_min": 91.48628446590901, "peak_gib": 12.196072101593018, "branch_norms": {"xattn0": [2.8359, 5.9584], "xattn1": [2.9569, 6.099], "xattn2": [3.0371, 5.9584]}}
+{"step": 600, "epoch": 1, "samples": 9600, "loss": 0.7025225764513016, "lr": 3.3754045307443366e-06, "samples_per_s": 3.3418813234206026, "eta_min": 83.22657402108113, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8364, 5.9587], "xattn1": [2.9569, 6.0994], "xattn2": [3.0366, 5.9588]}}
+{"step": 700, "epoch": 1, "samples": 11200, "loss": 0.6995080956071615, "lr": 3.051779935275081e-06, "samples_per_s": 3.3383562897469945, "eta_min": 75.32649149492809, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8371, 5.9591], "xattn1": [2.9573, 6.0994], "xattn2": [3.037, 5.9592]}}
+{"step": 800, "epoch": 1, "samples": 12800, "loss": 0.6934749921411276, "lr": 2.728155339805825e-06, "samples_per_s": 3.334531362428356, "eta_min": 67.41577018375695, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8377, 5.9597], "xattn1": [2.9582, 6.1001], "xattn2": [3.0376, 5.9599]}}
+{"step": 900, "epoch": 1, "samples": 14400, "loss": 0.7178100707381964, "lr": 2.40453074433657e-06, "samples_per_s": 3.3377488983875123, "eta_min": 59.3613658082706, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.838, 5.9603], "xattn1": [2.9584, 6.1002], "xattn2": [3.0383, 5.96]}}
+{"step": 1000, "epoch": 1, "samples": 16000, "loss": 0.6952821265906095, "lr": 2.080906148867314e-06, "samples_per_s": 3.332104473513407, "eta_min": 51.45897075846195, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8384, 5.9613], "xattn1": [2.9587, 6.1008], "xattn2": [3.0389, 5.9605]}}
+{"step": 1100, "epoch": 1, "samples": 17600, "loss": 0.7052520515024662, "lr": 1.7572815533980583e-06, "samples_per_s": 3.334079575008955, "eta_min": 43.4302771551609, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8388, 5.9618], "xattn1": [2.9592, 6.101], "xattn2": [3.0395, 5.9608]}}
+{"step": 1200, "epoch": 1, "samples": 19200, "loss": 0.6822907222434879, "lr": 1.4336569579288025e-06, "samples_per_s": 3.3361527889189473, "eta_min": 35.41004888196787, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8392, 5.9621], "xattn1": [2.9594, 6.1013], "xattn2": [3.0393, 5.961]}}
+{"step": 1300, "epoch": 1, "samples": 20800, "loss": 0.6894833794608712, "lr": 1.110032362459547e-06, "samples_per_s": 3.3367672041019976, "eta_min": 27.411761466075212, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8392, 5.9623], "xattn1": [2.9595, 6.1016], "xattn2": [3.0391, 5.9614]}}
+{"step": 1400, "epoch": 1, "samples": 22400, "loss": 0.7093331519886852, "lr": 7.864077669902913e-07, "samples_per_s": 3.337281603858265, "eta_min": 19.41700092826571, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8394, 5.9624], "xattn1": [2.9597, 6.1016], "xattn2": [3.0394, 5.9613]}}
+{"step": 1500, "epoch": 1, "samples": 24000, "loss": 0.7032942009344697, "lr": 4.627831715210356e-07, "samples_per_s": 3.3332557166477064, "eta_min": 11.440266386667888, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8395, 5.9625], "xattn1": [2.9597, 6.1018], "xattn2": [3.0394, 5.9614]}}
+{"step": 1600, "epoch": 1, "samples": 25600, "loss": 0.7024684168398381, "lr": 1.3915857605177995e-07, "samples_per_s": 3.3375180305228467, "eta_min": 3.4356868073220057, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8396, 5.9626], "xattn1": [2.9597, 6.1018], "xattn2": [3.0394, 5.9615]}}
+{"step": 1643, "epoch": 1, "samples": 26284, "loss": 0.6792543812893158, "lr": 0.0, "samples_per_s": 3.339652859290035, "eta_min": 0.0, "peak_gib": 12.233851432800293, "branch_norms": {"xattn0": [2.8396, 5.9626], "xattn1": [2.9597, 6.1018], "xattn2": [3.0394, 5.9615]}}
+{"dev_selection": 0.5325277386206256, "dev_empty_prediction_fraction": 0.0062276683206577135, "dev_prefixes": 89279, "step": 1643, "epoch": 1}
+{"done": true, "step": 1643, "best_dev_selection": 0.5325277386206256, "minutes": 136.80660196940104}
+<ledger-comment>
+[pipeline] evaluation_bce <WORK>/.venv/bin/python evaluate_xattn.py --run_name cnu_public_acd_s0_rx_bce --bs 32 --num_workers 4
+<ledger-comment>
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3096.73it/s]
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_interleaved', 'mrope_section', 'interleaved'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+`torch_dtype` is deprecated! Use `dtype` instead!
+[ckpt] final.pt step 3286 branch_norms {'xattn0': (2.8349, 5.9543), 'xattn1': (2.9553, 6.0942), 'xattn2': (3.0369, 5.9543)}
+[predict] dev: 2916 calls, 89279 prefixes
+<WORK>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:424: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+<WORK>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:432: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+  300/2916 calls, 4.8 ms/prefix
+  600/2916 calls, 4.7 ms/prefix
+  900/2916 calls, 4.6 ms/prefix
+  1200/2916 calls, 4.6 ms/prefix
+  1500/2916 calls, 4.6 ms/prefix
+  1800/2916 calls, 4.6 ms/prefix
+  2100/2916 calls, 4.6 ms/prefix
+  2400/2916 calls, 4.6 ms/prefix
+  2700/2916 calls, 4.6 ms/prefix
+[predict] val: 3640 calls, 111947 prefixes
+  300/3640 calls, 4.8 ms/prefix
+  600/3640 calls, 4.7 ms/prefix
+  900/3640 calls, 4.6 ms/prefix
+  1200/3640 calls, 4.6 ms/prefix
+  1500/3640 calls, 4.6 ms/prefix
+  1800/3640 calls, 4.6 ms/prefix
+  2100/3640 calls, 4.6 ms/prefix
+  2400/3640 calls, 4.6 ms/prefix
+  2700/3640 calls, 4.6 ms/prefix
+  3000/3640 calls, 4.6 ms/prefix
+  3300/3640 calls, 4.6 ms/prefix
+  3600/3640 calls, 4.6 ms/prefix
+{
+ "alone": {
+  "41_p05": 0.47769527202557105,
+  "42_conf05": {
+   "score": 0.46539715275991317,
+   "macro_f1": 0.5443533641989795,
+   "earliness": 0.8549541223920769,
+   "mean_halt": 8.273076923076923
+  },
+  "empty_prediction_fraction": 0.2081699375597381,
+  "41_platt05": 0.4296331624564007,
+  "dev": {
+   "41_p05": 0.48285985531800035,
+   "42_conf05": {
+    "score": 0.4549350283487885,
+    "macro_f1": 0.5298911756538237,
+    "earliness": 0.858544262012765,
+    "mean_halt": 7.930727023319616
+   },
+   "empty_prediction_fraction": 0.1981316995038027,
+   "41_platt05": 0.4365121732315818
+  },
+  "dev_platt_is_in_sample": true,
+  "official": {
+   "41_p05": {
+    "score": 0.4776952720255711,
+    "calls": 3640,
+    "warnings": 0
+   },
+   "41_platt05": {
+    "score": 0.42963316245640065,
+    "calls": 3640,
+    "warnings": 0
+   },
+   "42_conf05": {
+    "score": 0.46539715275991306,
+    "calls": 3640,
+    "warnings": 0
+   }
+  },
+  "legacy_noncompliant": {
+   "reason": "fallback/top-k decoding and 0.8 stopping violate organizer fixed-0.5 rules",
+   "val": {
+    "fullcall_mf1": 0.6515174432141984,
+    "41_top1": 0.5223945149015946,
+    "41_jacc_cal": 0.5253743061309366,
+    "42_conf08": {
+     "score": 0.47526781425091763,
+     "macro_f1": 0.6248582248833721,
+     "earliness": 0.7606010376827879,
+     "mean_halt": 14.324725274725274
+    }
+   },
+   "dev": {
+    "fullcall_mf1": 0.6487897391007775,
+    "41_top1": 0.5236645550395472,
+    "41_jacc_cal": 0.5326683894230544,
+    "42_conf08": {
+     "score": 0.4720912666481666,
+     "macro_f1": 0.6196402626008586,
+     "earliness": 0.7618795858529681,
+     "mean_halt": 14.084019204389575
+    }
+   }
+  }
+ }
+}
+<ledger-comment>
+From <ledger-repo>
+   4884fea..10b7261  main       -> origin/main
+Updating 4884fea..10b7261
+Fast-forward
+ README.md                                          |  10 +-
+ .../261113-dev-jake-kim-rx-text-cd-bce.json        | 204 +++++++++++++++++++++
+ .../261113-dev-jake-kim-rx-text-cd-jacc.json       | 204 +++++++++++++++++++++
+ .../omni_rx_submission_stream_verification.json    |  56 ++++++
+ notes/hyundoria/results.md                         |  42 +++++
+ probs/261113-dev-jake-kim-rx-text-cd-bce/dev.npz   | Bin 0 -> 974180 bytes
+ .../extra_41_p05.csv.gz                            | Bin 0 -> 327987 bytes
+ .../extra_41_platt05.csv.gz                        | Bin 0 -> 318737 bytes
+ .../extra_42_conf05.csv.gz                         | Bin 0 -> 21514 bytes
+ probs/261113-dev-jake-kim-rx-text-cd-bce/val.npz   | Bin 0 -> 1217807 bytes
+ probs/261113-dev-jake-kim-rx-text-cd-jacc/dev.npz  | Bin 0 -> 981631 bytes
+ .../extra_41_p05.csv.gz                            | Bin 0 -> 327962 bytes
+ .../extra_41_platt05.csv.gz                        | Bin 0 -> 334241 bytes
+ .../extra_42_conf05.csv.gz                         | Bin 0 -> 18595 bytes
+ probs/261113-dev-jake-kim-rx-text-cd-jacc/val.npz  | Bin 0 -> 1231643 bytes
+ 15 files changed, 515 insertions(+), 1 deletion(-)
+ create mode 100644 ledger/entries/261113-dev-jake-kim-rx-text-cd-bce.json
+ create mode 100644 ledger/entries/261113-dev-jake-kim-rx-text-cd-jacc.json
+ create mode 100644 notes/dev-jake-kim/omni_rx_submission_stream_verification.json
+ create mode 100644 probs/261113-dev-jake-kim-rx-text-cd-bce/dev.npz
+ create mode 100644 probs/261113-dev-jake-kim-rx-text-cd-bce/extra_41_p05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-rx-text-cd-bce/extra_41_platt05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-rx-text-cd-bce/extra_42_conf05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-rx-text-cd-bce/val.npz
+ create mode 100644 probs/261113-dev-jake-kim-rx-text-cd-jacc/dev.npz
+ create mode 100644 probs/261113-dev-jake-kim-rx-text-cd-jacc/extra_41_p05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-rx-text-cd-jacc/extra_41_platt05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-rx-text-cd-jacc/extra_42_conf05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-rx-text-cd-jacc/val.npz
+val {"fullcall_mf1": 0.6515174432141984, "41_top1": 0.5223945149015946, "41_jacc_cal": 0.5253743061309366, "42_conf08": {"score": 0.47526781425091763, "macro_f1": 0.6248582248833721, "earliness": 0.7606010376827879, "mean_halt": 14.324725274725274}, "official_check": {"41_top1": 0.5223945149015946, "41_jacc_cal": 0.5253743061309366, "42_conf08": 0.47526781425091746, "warnings": 0}}
+dev {"fullcall_mf1": 0.6487897391007775, "41_top1": 0.5236645550395472, "41_jacc_cal": 0.5326683894230544, "42_conf08": {"score": 0.4720912666481666, "macro_f1": 0.6196402626008586, "earliness": 0.7618795858529681, "mean_halt": 14.084019204389575}}
+<LEDGER>/tools/m4_metrics.py:73: RuntimeWarning: overflow encountered in exp
+  q = 1 / (1 + np.exp(-x @ w))
+<LEDGER>/tools/m4_metrics.py:84: RuntimeWarning: overflow encountered in exp
+  return 1 / (1 + np.exp(-z))
+extra 41_p05 {"mission": "4-1", "name": "41_p05", "desc": "공지 준수: 원확률>=.5, fallback 없음", "adopted": true, "val": {"score": 0.4776952720255711}, "csv_sha256": "30d2f34939ad70cbae5bba55a42a0b3b173d5b9615e820cd615051f91d21a8d5", "vs": {"ref": "261107-dev-jake-kim-rx-align-accum-jacc", "ref_metric": "41_jacc_cal", "diff": 0.3248681403224709, "ci95": [0.3139649276455975, 0.3372674134305702], "p_le_0": 0.0, "n_boot": 2000}}
+extra 41_platt05 {"mission": "4-1", "name": "41_platt05", "desc": "공지 준수: dev Platt확률>=.5, fallback/top-k 없음", "adopted": false, "val": {"score": 0.42963316245640065}, "csv_sha256": "e361aff0ea5b2e4b50ab8a8f7f47b9d759d12855b474a75f78290fccb09170d2", "vs": {"ref": "261107-dev-jake-kim-rx-align-accum-jacc", "ref_metric": "41_jacc_cal", "diff": 0.27680603075330057, "ci95": [0.2656061008146686, 0.2891396850060978], "p_le_0": 0.0, "n_boot": 2000}}
+extra 42_conf05 {"mission": "4-2", "name": "42_conf05", "desc": "공지 준수: 중단과판정>=.5, fallback 없음", "adopted": true, "val": {"score": 0.46539715275991306, "macro_f1": 0.5443533641989794, "earliness": 0.8549541223920769, "mean_halt": 8.273076923076923}, "csv_sha256": "1a5f435ba1583a2bb9623d7f7f56bf9865875d980320d25e7b99240540701157", "vs": {"ref": "261107-dev-jake-kim-rx-align-accum-jacc", "ref_metric": "42_conf08", "diff": 0.008724688583119478, "ci95": [0.00015958068591890318, 0.01718403898804449], "p_le_0": 0.0235, "n_boot": 2000}}
+등록 완료: ledger/entries/261113-dev-jake-kim-cnu-public-acd-s0-rx-bce.json — git add ledger probs README.md 후 커밋·push
+[main 2c61669] ledger: 261113-dev-jake-kim-cnu-public-acd-s0-rx-bce
+ 7 files changed, 209 insertions(+), 1 deletion(-)
+ create mode 100644 ledger/entries/261113-dev-jake-kim-cnu-public-acd-s0-rx-bce.json
+ create mode 100644 probs/261113-dev-jake-kim-cnu-public-acd-s0-rx-bce/dev.npz
+ create mode 100644 probs/261113-dev-jake-kim-cnu-public-acd-s0-rx-bce/extra_41_p05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-cnu-public-acd-s0-rx-bce/extra_41_platt05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-cnu-public-acd-s0-rx-bce/extra_42_conf05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-cnu-public-acd-s0-rx-bce/val.npz
+To <ledger-repo>
+   10b7261..2c61669  main -> main
+<ledger-comment>
+[pipeline] evaluation_jacc <WORK>/.venv/bin/python evaluate_xattn.py --run_name cnu_public_acd_s0_rx_jacc --bs 32 --num_workers 4
+<ledger-comment>
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3039.35it/s]
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'interleaved', 'mrope_interleaved', 'mrope_section'}
+Unrecognized keys in `rope_scaling` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+`torch_dtype` is deprecated! Use `dtype` instead!
+[ckpt] final.pt step 1643 branch_norms {'xattn0': (2.8396, 5.9626), 'xattn1': (2.9597, 6.1018), 'xattn2': (3.0394, 5.9615)}
+[predict] dev: 2916 calls, 89279 prefixes
+<WORK>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:424: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+<WORK>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:432: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  self.check_worker_number_rationality()
+  300/2916 calls, 4.8 ms/prefix
+  600/2916 calls, 4.7 ms/prefix
+  900/2916 calls, 4.7 ms/prefix
+  1200/2916 calls, 4.7 ms/prefix
+  1500/2916 calls, 4.6 ms/prefix
+  1800/2916 calls, 4.6 ms/prefix
+  2100/2916 calls, 4.6 ms/prefix
+  2400/2916 calls, 4.6 ms/prefix
+  2700/2916 calls, 4.6 ms/prefix
+[predict] val: 3640 calls, 111947 prefixes
+  300/3640 calls, 4.8 ms/prefix
+  600/3640 calls, 4.8 ms/prefix
+  900/3640 calls, 4.7 ms/prefix
+  1200/3640 calls, 4.7 ms/prefix
+  1500/3640 calls, 4.6 ms/prefix
+  1800/3640 calls, 4.6 ms/prefix
+  2100/3640 calls, 4.6 ms/prefix
+  2400/3640 calls, 4.6 ms/prefix
+  2700/3640 calls, 4.6 ms/prefix
+  3000/3640 calls, 4.6 ms/prefix
+  3300/3640 calls, 4.6 ms/prefix
+  3600/3640 calls, 4.6 ms/prefix
+<WORK>/public-roberta-acd/tools/ledger/m4_metrics.py:73: RuntimeWarning: overflow encountered in exp
+  q = 1 / (1 + np.exp(-x @ w))
+<WORK>/public-roberta-acd/tools/ledger/m4_metrics.py:84: RuntimeWarning: overflow encountered in exp
+  return 1 / (1 + np.exp(-z))
+{
+ "alone": {
+  "41_p05": 0.5304223405722753,
+  "42_conf05": {
+   "score": 0.3672107065956536,
+   "macro_f1": 0.405458080253949,
+   "earliness": 0.9056687348927907,
+   "mean_halt": 5.051373626373627
+  },
+  "empty_prediction_fraction": 0.005493671112222748,
+  "41_platt05": 0.46802094619079404,
+  "dev": {
+   "41_p05": 0.532488944170646,
+   "42_conf05": {
+    "score": 0.3575737617798464,
+    "macro_f1": 0.3949053989698986,
+    "earliness": 0.9054668857720586,
+    "mean_halt": 5.0497256515775035
+   },
+   "empty_prediction_fraction": 0.00610445905532096,
+   "41_platt05": 0.47405538707507
+  },
+  "dev_platt_is_in_sample": true,
+  "official": {
+   "41_p05": {
+    "score": 0.5304223405722753,
+    "calls": 3640,
+    "warnings": 0
+   },
+   "41_platt05": {
+    "score": 0.468020946190794,
+    "calls": 3640,
+    "warnings": 0
+   },
+   "42_conf05": {
+    "score": 0.36721070659565347,
+    "calls": 3640,
+    "warnings": 0
+   }
+  },
+  "legacy_noncompliant": {
+   "reason": "fallback/top-k decoding and 0.8 stopping violate organizer fixed-0.5 rules",
+   "val": {
+    "fullcall_mf1": 0.6426502518062963,
+    "41_top1": 0.5318537676967251,
+    "41_jacc_cal": 0.5200390301587074,
+    "42_conf08": {
+     "score": 0.45238645889345563,
+     "macro_f1": 0.5311815287193775,
+     "earliness": 0.8516607495447206,
+     "mean_halt": 8.479945054945055
+    }
+   },
+   "dev": {
+    "fullcall_mf1": 0.6298846513340297,
+    "41_top1": 0.5337047224418271,
+    "41_jacc_cal": 0.5266451301972036,
+    "42_conf08": {
+     "score": 0.4433308382907908,
+     "macro_f1": 0.5181882844757546,
+     "earliness": 0.8555400644368173,
+     "mean_halt": 8.12482853223594
+    }
+   }
+  }
+ }
+}
+<ledger-comment>
+From <ledger-repo>
+   2c61669..07274ea  main       -> origin/main
+Updating 2c61669..07274ea
+Fast-forward
+ README.md                                          |   6 +-
+ .../261113-dev-jake-kim-rx-early159-bce.json       | 204 +++++++++++++++++++++
+ probs/261113-dev-jake-kim-rx-early159-bce/dev.npz  | Bin 0 -> 996335 bytes
+ .../extra_41_p05.csv.gz                            | Bin 0 -> 328263 bytes
+ .../extra_41_platt05.csv.gz                        | Bin 0 -> 319147 bytes
+ .../extra_42_conf05.csv.gz                         | Bin 0 -> 21440 bytes
+ probs/261113-dev-jake-kim-rx-early159-bce/val.npz  | Bin 0 -> 1245890 bytes
+ 7 files changed, 209 insertions(+), 1 deletion(-)
+ create mode 100644 ledger/entries/261113-dev-jake-kim-rx-early159-bce.json
+ create mode 100644 probs/261113-dev-jake-kim-rx-early159-bce/dev.npz
+ create mode 100644 probs/261113-dev-jake-kim-rx-early159-bce/extra_41_p05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-rx-early159-bce/extra_41_platt05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-rx-early159-bce/extra_42_conf05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-rx-early159-bce/val.npz
+<LEDGER>/tools/m4_metrics.py:73: RuntimeWarning: overflow encountered in exp
+  q = 1 / (1 + np.exp(-x @ w))
+<LEDGER>/tools/m4_metrics.py:84: RuntimeWarning: overflow encountered in exp
+  return 1 / (1 + np.exp(-z))
+val {"fullcall_mf1": 0.6426502518062963, "41_top1": 0.5318537676967251, "41_jacc_cal": 0.5200390301587074, "42_conf08": {"score": 0.45238645889345563, "macro_f1": 0.5311815287193775, "earliness": 0.8516607495447206, "mean_halt": 8.479945054945055}, "official_check": {"41_top1": 0.5318537676967251, "41_jacc_cal": 0.5200390301587074, "42_conf08": 0.45238645889345547, "warnings": 0}}
+dev {"fullcall_mf1": 0.6298846513340297, "41_top1": 0.5337047224418271, "41_jacc_cal": 0.5266451301972036, "42_conf08": {"score": 0.4433308382907908, "macro_f1": 0.5181882844757546, "earliness": 0.8555400644368173, "mean_halt": 8.12482853223594}}
+extra 41_p05 {"mission": "4-1", "name": "41_p05", "desc": "공지 준수: 원확률>=.5, fallback 없음", "adopted": true, "val": {"score": 0.5304223405722753}, "csv_sha256": "06a0bdd6935dfe327bead67e224c5b77aafd78962842aa49f69484259722eb83", "vs": {"ref": "261107-dev-jake-kim-rx-align-accum-jacc", "ref_metric": "41_jacc_cal", "diff": 0.3775952088691752, "ci95": [0.36705292564382264, 0.38912360144613084], "p_le_0": 0.0, "n_boot": 2000}}
+extra 41_platt05 {"mission": "4-1", "name": "41_platt05", "desc": "공지 준수: dev Platt확률>=.5, fallback/top-k 없음", "adopted": false, "val": {"score": 0.468020946190794}, "csv_sha256": "bf574e87ee308aae1ce995bb5499dd0ff045f0fdc0b89742cbafff9ff7cceb45", "vs": {"ref": "261107-dev-jake-kim-rx-align-accum-jacc", "ref_metric": "41_jacc_cal", "diff": 0.3151938144876939, "ci95": [0.3038484677399151, 0.3277255199095528], "p_le_0": 0.0, "n_boot": 2000}}
+extra 42_conf05 {"mission": "4-2", "name": "42_conf05", "desc": "공지 준수: 중단과판정>=.5, fallback 없음", "adopted": true, "val": {"score": 0.36721070659565347, "macro_f1": 0.4054580802539489, "earliness": 0.9056687348927907, "mean_halt": 5.051373626373627}, "csv_sha256": "6dd37c425120eaef391c4139d531a109a854cfbd52bf4a4d4274d49e40cff11c", "vs": {"ref": "261107-dev-jake-kim-rx-align-accum-jacc", "ref_metric": "42_conf08", "diff": -0.08946175758114017, "ci95": [-0.10067525386246529, -0.07924005836640684], "p_le_0": 1.0, "n_boot": 2000}}
+등록 완료: ledger/entries/261113-dev-jake-kim-cnu-public-acd-s0-rx-jacc.json — git add ledger probs README.md 후 커밋·push
+[main 0fa36ae] ledger: 261113-dev-jake-kim-cnu-public-acd-s0-rx-jacc
+ 7 files changed, 209 insertions(+), 1 deletion(-)
+ create mode 100644 ledger/entries/261113-dev-jake-kim-cnu-public-acd-s0-rx-jacc.json
+ create mode 100644 probs/261113-dev-jake-kim-cnu-public-acd-s0-rx-jacc/dev.npz
+ create mode 100644 probs/261113-dev-jake-kim-cnu-public-acd-s0-rx-jacc/extra_41_p05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-cnu-public-acd-s0-rx-jacc/extra_41_platt05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-cnu-public-acd-s0-rx-jacc/extra_42_conf05.csv.gz
+ create mode 100644 probs/261113-dev-jake-kim-cnu-public-acd-s0-rx-jacc/val.npz
+To <ledger-repo>
+   07274ea..0fa36ae  main -> main
+<ledger-comment>
+{"done": true, "run": "cnu_public_acd_s0_rx", "experiments": {"bce": "261113-dev-jake-kim-cnu-public-acd-s0-rx-bce", "jacc": "261113-dev-jake-kim-cnu-public-acd-s0-rx-jacc"}}

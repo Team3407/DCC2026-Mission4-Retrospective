@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "elapsed_s": 612.8,
+  "files": {
+    "adapted_model": {
+      "path": "<WORK>/ckpt/repro_final/20261123_0041/f1/1_tapt/adapted_model/model.safetensors",
+      "sha256": "76c84a2fa50ebeecc5706c0203604ad634d39e479350472b3497d62d6bd8c0c6",
+      "bytes": 1346809984
+    },
+    "best_pt": {
+      "path": "<WORK>/ckpt/repro_final/20261123_0041/f1/1_tapt/best.pt",
+      "sha256": "5fa08a16d108356ef54e8185a4aff47f6f76995402b90c7c57c44f408b5d6060",
+      "bytes": 1346898811
+    }
+  }
+}

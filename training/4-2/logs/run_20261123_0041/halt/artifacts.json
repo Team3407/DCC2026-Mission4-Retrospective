@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "elapsed_s": 1673.6,
+  "files": {
+    "dev_oof_scores": {
+      "path": "<WORK>/ckpt/repro_final/20261123_0041/halt/dev_oof_scores.npz",
+      "sha256": "27ffc038da3188151f4fd46675ee555585255f14e69d848cd02a74f0a3b96f46",
+      "bytes": 669392
+    },
+    "halt_model": {
+      "path": "<WORK>/ckpt/repro_final/20261123_0041/halt/halt_model.joblib",
+      "sha256": "a0fe44fdef95bc1413e1001e530ff81a298125946ae8e276ed36d7ed1acd4b7b",
+      "bytes": 3309729
+    },
+    "val_pred": {
+      "path": "<WORK>/ckpt/repro_final/20261123_0041/halt/val_pred.csv",
+      "sha256": "ffaa71617dcacafd6647dbbe13269ff89383a871e51ee145bd917575d05ddf2b",
+      "bytes": 196038
+    },
+    "val_scores": {
+      "path": "<WORK>/ckpt/repro_final/20261123_0041/halt/val_scores.npz",
+      "sha256": "008406c0e25fe515cad8fe390b189d2b219f876541b8ca9bf1b4e46a8c7dd0ae",
+      "bytes": 834729
+    }
+  }
+}

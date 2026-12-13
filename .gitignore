@@ -1,0 +1,9 @@
+# 대용량 가중치는 원본 제출물에서 받아 둔다
+*.safetensors
+*.ckpt
+checkpoints/*.pt
+!checkpoints/ensemble.pt
+*.unpacked/
+outputs/
+__pycache__/
+.DS_Store

@@ -1,0 +1,23 @@
+{
+ "config": {
+  "run_name": "q38_text_s0",
+  "arch": "qwen35",
+  "seed": 0,
+  "no_audio": false,
+  "workers": 2,
+  "max_tokens": 12288,
+  "ledger": "<LEDGER>",
+  "issue": 30
+ },
+ "completed": [
+  "classify",
+  "ledger"
+ ],
+ "stage": "classify",
+ "status": "done",
+ "code_refs": {
+  "classify": "a7e1e6b5f1bf97acf8d37a879f3aa178bb57a532"
+ },
+ "error": "Traceback (most recent call last):\n  File \"<WORK>/q38-text/run_qwen_xattn.py\", line 103, in main\n    stage(\"classify\", cls)\n  File \"<WORK>/q38-text/run_qwen_xattn.py\", line 79, in stage\n    announce(f\"`{args.run_name}` {name} 시작. GPU={gpu}.\")\n  File \"<WORK>/q38-text/run_qwen_xattn.py\", line 67, in announce\n    subprocess.run([\"gh\", \"issue\", \"comment\", str(args.issue), \"--repo\", \"<ledger-repo>\",\n  File \"/usr/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'gh'\n",
+ "exp_id": "261115-dev-jake-kim-q38-text-s0"
+}

@@ -1,0 +1,5 @@
+2026-11-23 01:23:44,138 | INFO | ==== export 시작 | run_dir=<WORK>/ckpt/repro_final/20261123_0041/f1/4_export
+2026-11-23 01:23:44,139 | INFO | 설정 {"stage": "all", "model_dir": "<WORK>/models/klue__roberta-large", "out_dir": "<WORK>/ckpt/repro_final/20261123_0041/f1", "max_steps": "0", "stop_after": "0", "log_every": "50", "init_ckpt": "None", "ckpt": "<WORK>/ckpt/repro_final/20261123_0041/f1/3_prefix/final.pt", "run_dir": "<WORK>/ckpt/repro_final/20261123_0041/f1/4_export", "data_root": "<WORK>/work/m4/data", "train_ids": "<WORK>/reproduce/dcc_m4_repro/splits/fit.txt", "eval_ids": "<WORK>/reproduce/dcc_m4_repro/splits/dev.txt", "overwrite": "False", "log_root": "<WORK>/ckpt/repro_final/20261123_0041", "forbid_ids": "<WORK>/reproduce/dcc_m4_repro/splits/dev.txt"}
+2026-11-23 01:25:30,854 | INFO | [export] dev: 통화 2916 | 접두 89279 | 512 초과 접두 570 | 평균 확률 0.2407 | 0h01m43s → <WORK>/ckpt/repro_final/20261123_0041/f1/4_export/dev.npz
+2026-11-23 01:27:41,209 | INFO | [export] val: 통화 3640 | 접두 111947 | 512 초과 접두 745 | 평균 확률 0.2410 | 0h02m10s → <WORK>/ckpt/repro_final/20261123_0041/f1/4_export/val.npz
+2026-11-23 01:27:41,236 | INFO | ==== export completed | 0h03m57s

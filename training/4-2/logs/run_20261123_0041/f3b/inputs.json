@@ -1,0 +1,15 @@
+{
+  "model": "<WORK>/models/Qwen__Qwen3-1.7B-Base",
+  "model_manifest": {
+    "hf_id": "Qwen/Qwen3-1.7B-Base",
+    "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+  },
+  "train_ids_sha256": "b3fe9947eabf50240235157346ed8e3cf211aa89f4c7c8a2992dd2cab2c1f8e6",
+  "eval_ids_sha256": "58561d6886a10ea22a09447467f7338642fed5c675e09b8c79abb99d20fb8681",
+  "n": {
+    "fit": 26284,
+    "dev": 2916,
+    "valid": 3640
+  },
+  "prompt_tokens": 72
+}

@@ -1,0 +1,17 @@
+{
+  "stage": "all",
+  "model_dir": "<WORK>/models/klue__roberta-large",
+  "out_dir": "<WORK>/ckpt/repro_final/20261123_0041/f1",
+  "max_steps": 0,
+  "stop_after": 0,
+  "log_every": 50,
+  "init_ckpt": null,
+  "ckpt": "<WORK>/ckpt/repro_final/20261123_0041/f1/3_prefix/final.pt",
+  "run_dir": "<WORK>/ckpt/repro_final/20261123_0041/f1/4_export",
+  "data_root": "<WORK>/work/m4/data",
+  "train_ids": "<WORK>/reproduce/dcc_m4_repro/splits/fit.txt",
+  "eval_ids": "<WORK>/reproduce/dcc_m4_repro/splits/dev.txt",
+  "overwrite": false,
+  "log_root": "<WORK>/ckpt/repro_final/20261123_0041",
+  "forbid_ids": "<WORK>/reproduce/dcc_m4_repro/splits/dev.txt"
+}
