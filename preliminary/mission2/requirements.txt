@@ -1,0 +1,13 @@
+# Mission 2 inference environment.
+# Measured with Python 3.12.3 on NVIDIA A100 80GB PCIe (CUDA GPU required).
+# The torch build used for the measurement was 2.6.0+cu118; any CUDA build of 2.6.0 matching the driver works, e.g.
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu118
+torch==2.6.0
+transformers==5.8.1
+huggingface_hub==1.33.0
+tokenizers==0.22.2
+safetensors==0.8.0
+numpy==2.5.3
+scipy==1.17.1
+lightgbm==4.6.0
+psutil==7.2.2

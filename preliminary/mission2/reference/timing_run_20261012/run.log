@@ -1,0 +1,35 @@
+[    21.5s] rows=111947 calls=3640 checkpoint=aae9b2cf49206149ef0a1db1b6030d6a92c1a8287dc371d12ca49b3506b32215
+Failed to load /usr/local/lib/python3.12/dist-packages/torchao/_C_cutlass_90a.abi3.so: /usr/local/lib/python3.12/dist-packages/torchao/_C_cutlass_90a.abi3.so: undefined symbol: aoti_torch_abi_version
+Failed to load /usr/local/lib/python3.12/dist-packages/torchao/_C_mxfp8.cpython-312-x86_64-linux-gnu.so: /usr/local/lib/python3.12/dist-packages/torchao/_C_mxfp8.cpython-312-x86_64-linux-gnu.so: undefined symbol: _ZNK3c1010TensorImpl15decref_pyobjectEv
+Loading weights:   0%|          | 0/939 [00:00<?, ?it/s]Loading weights: 100%|██████████| 939/939 [00:00<00:00, 13164.59it/s]
+[    73.3s] V0 w2v start rows=111947
+[    73.6s] V0 w2v 8/111947
+[   257.8s] V0 w2v 16008/111947
+[   421.9s] V0 w2v 32008/111947
+[   587.1s] V0 w2v 48008/111947
+[   751.3s] V0 w2v 64008/111947
+[   916.8s] V0 w2v 80008/111947
+[  1084.8s] V0 w2v 96008/111947
+Loading weights:   0%|          | 0/488 [00:00<?, ?it/s]Loading weights: 100%|██████████| 488/488 [00:00<00:00, 47921.44it/s]
+[  1254.4s] V0 rich start batches=7005
+<DATA>/m2_whisper_performance_20260927_r01/venv/lib/python3.12/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+[  1307.0s] V0 rich 1000/7005
+[  1361.3s] V0 rich 2000/7005
+[  1418.7s] V0 rich 3000/7005
+[  1480.8s] V0 rich 4000/7005
+[  1548.5s] V0 rich 5000/7005
+[  1626.8s] V0 rich 6000/7005
+[  1718.6s] V0 rich 7000/7005
+[  1724.3s] Whisper-medium start
+{
+  "rows": 111947,
+  "output": "<WORK>/m2_final_submission_20261012/timing_run/outputs/mission2.csv",
+  "checkpoint_sha256": "aae9b2cf49206149ef0a1db1b6030d6a92c1a8287dc371d12ca49b3506b32215",
+  "threshold": 0.5,
+  "formula": "0.63*p_V0+0.37*p_medium",
+  "predicted_caller": 62262,
+  "elapsed_seconds": 2537.0
+}
+bash: line 1: bc: command not found
+exit=0 wall=

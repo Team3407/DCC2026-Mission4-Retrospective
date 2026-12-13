@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "protocol_id": "m1_wavlm_maskdrop_trim10_titanet_fusion_20260920",
+  "mission": 1,
+  "deployment_schema_version": 34,
+  "candidate_id": "m1_wavlm_maskdrop_trim10_titanet_fusion_20260920",
+  "purpose": "Single-axis probe: replace only the 660-Hz mask-drop WavLM branch mean-logit aggregation with 10% symmetric trimmed-mean logit aggregation.",
+  "weights": [0.547, 0.1118, 0.3412],
+  "weight_order": ["wavlm_trim10", "wavlm_mask_drop_trim10", "titanet"],
+  "threshold": 0.5,
+  "threshold_fixed": true,
+  "deployment_batch_size": 8,
+  "validation_manifest_sha256": "846ef39e38e530d60be500756fb14bdcbf22f327dd0828af2767edfc65dc4ed8",
+  "source_schema31_candidate_id": "m1_wavlm_maskdrop_titanet_fusion_20260920",
+  "source_schema31_zip_sha256": "ad31be513d98df8d041ae871fd0ae2cbd985509026192d3d7c2ddc941d600238",
+  "source_schema31_protocol_sha256": "c3a55fcc8eeeea949ad154ff8e69aacbfc82c6f8010c96edc169a7df7baa26c9",
+  "mask_drop": {
+    "center_hz": 660.0,
+    "apply_before_chunking": true,
+    "aggregation": "trimmed_mean_logit_0.10",
+    "trim_fraction": 0.1,
+    "trim_rule": "floor(0.10*n) from each sorted-logit tail; sigmoid after aggregation"
+  },
+  "selection": {
+    "method": "fixed_weights_and_threshold_from_schema31_single_axis_probe",
+    "metric_class": "development_only_probability_recombination_until_official_run",
+    "official_score": false,
+    "organizer_validation_fit": false,
+    "weights_reselection_in_this_round": false,
+    "threshold_reselection_in_this_round": false
+  },
+  "immutability": {
+    "source_schema31_protocol_unchanged": true,
+    "source_schema31_zip_unchanged": true,
+    "existing_submission_zip_unchanged": true,
+    "new_zip_required_for_official_score": true
+  }
+}

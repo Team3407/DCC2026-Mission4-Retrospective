@@ -1,0 +1,18 @@
+base_model_name: facebook/w2v-bert-2.0
+
+# sv_lmft: initialize encoder + Layer Adapter + MFA/ASP from model_lmft_0.14.pth
+# facebook: initialize only the encoder from facebook/w2v-bert-2.0
+initialization: sv_lmft
+sv_checkpoint:
+  path: null
+  repo_id: zl389/w2v-bert-2.0_SV
+  filename: model_lmft_0.14.pth
+
+adapter_dim: 128
+embedding_dim: 256
+classifier_hidden_dim: 128
+classifier_dropout: 0.2
+freeze_backbone: true
+freeze_sv_frontend: false
+gradient_checkpointing: false
+

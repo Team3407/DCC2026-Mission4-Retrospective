@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "mission": 1,
+  "candidate_id": "m1_titanet_full_training_all_20260918",
+  "purpose": "fit the TitaNet encoder and binary head on every labeled Training call",
+  "data_contract": {
+    "fit_scope": "all_training",
+    "fit_root": "Training",
+    "fit_calls": 29200,
+    "split_manifest_sha256": "4d22abc7ba651daf4a911c2bc93df3f4ba832dcc6f8f74835bee2374782044d0",
+    "organizer_validation_calls": 3640,
+    "organizer_validation_used_for_fit": false,
+    "internal_valid_used_for_fit": true,
+    "label_fields": ["startAt", "endAt", "speaker", "gender"],
+    "caller_only": "speaker==1"
+  },
+  "model_contract": {
+    "backbone": "nvidia/speakerverification_en_titanet_large",
+    "embedding_dim": 192,
+    "encoder_and_embedding_trainable": true,
+    "pretrained_speaker_classifier": "decoder.final frozen",
+    "head": "linear",
+    "loss": "binary_cross_entropy_with_logits"
+  },
+  "input_contract": {
+    "sample_rate": 16000,
+    "source_sample_rate": 8000,
+    "caller_span_only": true,
+    "span_boundary": "startAt/endAt",
+    "caller_concat": true,
+    "front_cap_seconds": 60.0,
+    "batch_size": 8,
+    "gradient_accumulation": 1,
+    "effective_batch_size": 8,
+    "normalization": "TitaNet internal",
+    "deployment_batch_size": 8
+  },
+  "optimization": {
+    "seed": 1001,
+    "epochs": 3,
+    "learning_rate": 0.00001,
+    "weight_decay": 0.0001,
+    "gradient_clip_norm": 5.0,
+    "amp_fp16": false,
+    "checkpoint_rule": "last_epoch",
+    "benchmark_required": true
+  },
+  "selection": {
+    "internal_selection": false,
+    "official_validation_score_required": true,
+    "official_score_eligible": false
+  },
+  "immutability": {
+    "prior_titanet_protocols_unchanged": true,
+    "prior_titanet_zip_unchanged": true,
+    "result_after_training_only": true
+  }
+}

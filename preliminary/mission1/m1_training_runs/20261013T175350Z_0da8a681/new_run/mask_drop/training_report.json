@@ -1,0 +1,32 @@
+{
+  "candidate_id": "m1_mask_drop_660hz_full_finetune_20260919",
+  "device": "cuda",
+  "elapsed_seconds": 5427.802967047086,
+  "fit_calls": 29200,
+  "metric_class": "development_only_training_artifact",
+  "model_sha256": "56d107ba2051c2267c967742e279e40cba67c626b00744b8a51c01db0fa77d1c",
+  "official_score": false,
+  "organizer_validation_used_for_fit": false,
+  "preprocessing": "fixed_660hz_mask_drop_before_4s_chunk",
+  "protocol_sha256": "ffeab6fb24d32d71e0f716e2d8cbd86839fb2c96ccd6e990ee6939106d157841",
+  "result": {
+    "experiment": {
+      "aug_prob": 0.0,
+      "epochs": 3,
+      "experiment_id": "m1_mask_drop_660hz_full_finetune_20260919",
+      "focal_gamma": null,
+      "freeze_feature_encoder": false,
+      "layerwise_lr_decay": null,
+      "lr_conv": 1e-06,
+      "lr_head": 0.001,
+      "lr_ssl": 1e-05,
+      "pitch_backend": "none",
+      "pitch_semitones": 0.0
+    },
+    "model_sha256": "56d107ba2051c2267c967742e279e40cba67c626b00744b8a51c01db0fa77d1c"
+  },
+  "schema_version": 1,
+  "selected_epoch": 2,
+  "split_manifest_sha256": "4d22abc7ba651daf4a911c2bc93df3f4ba832dcc6f8f74835bee2374782044d0",
+  "status": "complete"
+}

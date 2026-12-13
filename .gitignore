@@ -1,9 +1,13 @@
-# 대용량 가중치는 원본 제출물에서 받아 둔다
+# 대용량 가중치·데이터는 레포에 넣지 않는다
 *.safetensors
 *.ckpt
-checkpoints/*.pt
-!checkpoints/ensemble.pt
+*.pt
+*.pth
+*.nemo
+*.npz
+!mission4/checkpoints/ensemble.pt
 *.unpacked/
 outputs/
+data/
 __pycache__/
 .DS_Store

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "metric_class": "training_resource_benchmark_not_a_score",
+  "official_score": false,
+  "device": "cuda",
+  "model_path": "<HOME>/PycharmProjects/DCC/M1/m1_training_runs/20261013T175350Z_0da8a681/inputs/initial_titanet.nemo",
+  "model_sha256": "195b8f6e67b891ea773e01b60d8f64416d8daab5f52d851b1abb4d85d2b760ed",
+  "source_code_path": "<HOME>/PycharmProjects/DCC/M1/m1_training_runs/20261013T175350Z_0da8a681/training/source/src/m1_titanet_full_finetune.py",
+  "source_code_sha256": "6421b1d72bdaf124d62fd426e3ed4a34af7d2d6f5d3be449eeff76e1425c3fd9",
+  "cases_samples": [
+    4000,
+    64000,
+    960000
+  ],
+  "arms": [
+    {
+      "batch_size": 8,
+      "passed": true,
+      "cases": [
+        {
+          "samples": 4000,
+          "finite": true,
+          "peak_memory_bytes": 314375168
+        },
+        {
+          "samples": 64000,
+          "finite": true,
+          "peak_memory_bytes": 1483419648
+        },
+        {
+          "samples": 960000,
+          "finite": true,
+          "peak_memory_bytes": 18833029632
+        }
+      ]
+    }
+  ],
+  "selected": {
+    "batch_size": 8,
+    "gradient_accumulation": 1
+  },
+  "runtime": {
+    "python": "3.10.12",
+    "torch": "2.6.0+cu118",
+    "nemo_toolkit": "2.4.0",
+    "transformers": "4.51.3"
+  },
+  "created_at_utc": "2026-10-13T19:39:56.497393+00:00"
+}

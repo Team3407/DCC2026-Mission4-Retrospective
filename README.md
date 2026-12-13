@@ -1,106 +1,120 @@
-# DCC 2026 대학부 본선 Mission 4 — 최종 회고 (Team 3407)
+# DCC 2026 대학부 — 회고 (Team 3407)
 
-119 신고 통화를 발화 단위로 스트리밍하며 환자 증상(9개 클래스)을 조기에 예측하는 과제의 최종 제출 재현 코드(학습 + 추론)와 발표 자료입니다.
+2026 데이터+AI 크리에이터 캠프 대학부에서 119 신고 통화 데이터(AI-Hub)로 푼 예선 Mission 1~3과 본선 Mission 4의 재현 코드·발표 자료를 모았습니다. 본선 최우수상을 받았습니다.
 
-| 미션 | 과제 | 최종 결과 (Validation) |
-|---|---|---|
-| 4-1 | 누적 발화 증상 분류 (매 발화마다 판정) | **0.540** |
-| 4-2 | 조기 종료 판단 (언제 멈추고 판정할지) | **0.523** · 평균 종료 시점 10.4 발화 / 통화 평균 30.8 발화 |
+| 단계 | 미션 | 과제 | 방식 | 결과 |
+|---|---|---|---|---|
+| 예선 | [Mission 1](preliminary/mission1) | 목소리로 신고자 성별 분류 | WavLM-SV ×2 + TitaNet-L 확률 결합 | 정확도 98.85% |
+| 예선 | [Mission 2](preliminary/mission2) | 발화별 신고자 / 119대원 구분 | w2v-BERT 2.0 · WavLM-Large+LightGBM · Whisper-medium 결합 | 정확도 93.69% |
+| 예선 | [Mission 3](preliminary/mission3) | 전사 텍스트로 증상 9종 멀티라벨 분류 | KLUE RoBERTa SAM ×2 + Qwen3-4B QLoRA 증상별 가중 앙상블 | Macro-F1 0.666 (5-fold) |
+| 본선 | [Mission 4-1](mission4) | 발화 스트리밍 누적 증상 분류 | Qwen3.8-27B + 음성 결합 RoBERTa 앙상블 | 0.540 |
+| 본선 | [Mission 4-2](mission4) | 증상 조기 판정 (언제 멈출지) | 앞단 3모델 + 생존분석 + 정지 분류기 | 0.523 |
 
-증상 클래스: 고열 · 구토 · 두통 · 복통 · 어지러움 · 열상 · 오심 · 전신쇠약 · 호흡곤란
+수치는 각 미션 문서·발표 자료의 Validation 기준입니다.
 
-## 사용한 방식
+---
+
+## 예선 (Mission 1~3)
+
+발표 자료: [`preliminary/presentation/DCC2026_예선발표.pdf`](preliminary/presentation/DCC2026_예선발표.pdf)
+
+### Mission 1 — 신고자 성별 분류 (`preliminary/mission1`)
+- 신고자(speaker 1) 구간만 이어 붙여 사용. 텍스트는 쓰지 않음.
+- `0.547 × WavLM-SV` + `0.112 × WavLM-SV(660 Hz 마스킹 톤 제거 입력)` + `0.341 × TitaNet-L`, 판정 0.5.
+- `mission1_training.ipynb` 한 번 실행으로 환경 구성 → 세 모델 학습 → `checkpoint.pt` 생성. `m1_training_runs/`에 학습 프로토콜·소스·리포트.
+
+### Mission 2 — 신고자 / 119대원 발화 분류 (`preliminary/mission2`)
+- 각 발화의 `[startAt, endAt]` 음성만 사용.
+- V0 분기(w2v-BERT 2.0 SV 분류기 + WavLM-Large rich 임베딩 → LightGBM)와 Whisper-medium 인코더 분류기를 `0.63 · p_V0 + 0.37 · p_Whisper`로 결합.
+- 학습: `train_script/m2W2V`(w2v-BERT), `train_script/02`(WavLM rich + LightGBM), `train_script/03`(Whisper-medium, Colab).
+
+### Mission 3 — 증상 9종 멀티라벨 분류 (`preliminary/mission3`)
+- 발화 원문을 공백으로 이어 입력. KLUE RoBERTa-large(TAPT → SAM, seed 0·44) 2개 + Qwen3-4B-Instruct QLoRA(1024 토큰)를 증상별 `a/n` 가중치로 섞고 0.5로 판정.
+- 학습: `team_sam_train/`, `qwen3_4b_1024_tw_raw_train/`, 일괄 재학습 `train_all.sh`.
+
+---
+
+## 본선 (Mission 4)
+
+발표 자료: [`mission4/presentation/DCC2026_Mission4_최종발표.pdf`](mission4/presentation/DCC2026_Mission4_최종발표.pdf) · [pptx](mission4/presentation/DCC2026_Mission4_최종발표.pptx)
+
+119 신고 통화를 발화 단위로 하나씩 받으며 증상 9종(고열 · 구토 · 두통 · 복통 · 어지러움 · 열상 · 오심 · 전신쇠약 · 호흡곤란)을 예측합니다. 대화 전체 길이는 쓸 수 없습니다.
 
 ### 4-1: 텍스트 LLM + 음성 결합 RoBERTa 앙상블 (`model.py`, `models/`)
-- **Qwen3.8-27B (NF4 4비트) + LoRA**: 전사 텍스트만 입력, 마지막 토큰 hidden → 9증상 분류. 단독 0.536.
+- **Qwen3.8-27B (NF4) + LoRA**: 전사 텍스트만 입력, 마지막 토큰 hidden → 9증상. 단독 0.536.
 - **음성 결합 RoBERTa (KLUE RoBERTa-large)**: 12/16/20층 뒤에 Qwen3-Omni AuT 음성 표현을 cross-attention으로 주입.
   - 발화 내 양방향 / 발화 간 인과(block-causal) 마스크로 스트리밍 추론과 한 번에 전체 학습을 함께 처리.
-  - **게이트 누적 헤드**: 토큰별 게이트·값을 누적 평균해 확률 급변을 줄임.
-  - 손실 `ℒ = 0.3·ℒ_BCE + ℒ_softJaccard`: 채점식(Jaccard)을 직접 최적화. 단독 0.534.
-- 두 모델의 확률을 **증상별 가중치**(`checkpoints/ensemble.pt`)로 섞고 0.5 기준으로 판정.
-- 성능 흐름: 예선 M3 RoBERTa 0.473 → soft Jaccard 0.527 → 음성 추가 0.534 → 앙상블 0.540
+  - **게이트 누적 헤드**로 확률 급변을 줄임. 손실 `0.3·BCE + soft Jaccard`로 채점식을 직접 최적화. 단독 0.534.
+- 두 모델을 증상별 가중치(`checkpoints/ensemble.pt`)로 섞고 0.5로 판정.
+- 흐름: 예선 M3 RoBERTa 0.473 → soft Jaccard 0.527 → 음성 추가 0.534 → 앙상블 0.540
 
 ### 4-2: 앞단 앙상블 + 생존분석 + 정지 분류기 (`dcc_m4_model.py`)
-- **앞단 증상 판정** (텍스트만): KLUE RoBERTa [CLS] · RoBERTa-LAAT(블록 인과) · Qwen3-1.7B-Base+LoRA를 `.5 / .2 / .3`로 결합, p ≥ 0.5.
-- **① 생존분석**: Qwen3-8B-Base(NF4) + LoRA 2-seed. 정답 증상이 처음 언급될 때까지 남은 발화 수(1–2 · 3–5 · 6–10 · 11+ 구간)의 위험률을 예측 → "남은 정보가 더 있는가?"를 요약 특징 20개로 제공.
-- **② 정지 분류기**: HistGradientBoosting 6개 평균. 각 시점의 "지금 멈추는 것이 이득인가"를 정답으로 정책 반복(3회) 학습. 5번째 발화부터 P ≥ 0.5이면 멈춤.
-- 성능 흐름: 규칙 기반 정지(확신도 ≥ 0.8) 0.488 → 정지 분류 0.513 → + 생존분석 0.523
+- **앞단 판정** (텍스트만): KLUE RoBERTa [CLS] · RoBERTa-LAAT(블록 인과) · Qwen3-1.7B-Base+LoRA를 `.5 / .2 / .3`로 결합.
+- **① 생존분석**: Qwen3-8B-Base(NF4) + LoRA 2-seed. 정답 증상이 처음 언급될 때까지 남은 발화 수 구간(1–2 · 3–5 · 6–10 · 11+)의 위험률 → 요약 특징 20개.
+- **② 정지 분류기**: HistGradientBoosting 6개 평균. "지금 멈추는 것이 이득인가"를 정책 반복(3회)으로 학습. 5번째 발화부터 P ≥ 0.5이면 멈춤.
+- 흐름: 규칙 기반 정지 0.488 → 정지 분류 0.513 → + 생존분석 0.523 (평균 10.4발화에 멈춤 / 통화 평균 30.8발화)
 
-두 미션 모두 지금까지 받은 발화만 누적하며, 대화 전체 길이·화자·시각·파일명은 쓰지 않습니다. 자세한 분석과 실패 실험은 [`presentation/`](presentation/)의 발표 자료(Appendix A–F)를 참고하세요.
+---
 
 ## 파일 구조
 
 ```
 .
 ├── README.md
-├── inference.py                  # 주최측 템플릿 + Predictor 구현 (4-1·4-2 공통 진입점)
-├── requirements.txt              # 추론 환경 (Python 3.12, CUDA 12.8)
-├── asset_manifest.json           # 원본 제출물의 파일별 크기·sha256
+├── preliminary/                        # 예선
+│   ├── presentation/DCC2026_예선발표.pdf
+│   ├── mission1/                       # 성별 분류
+│   │   ├── inference.py, m1_schema34.py, checkpoint_io.py, ...
+│   │   ├── mission1_training.ipynb     #   학습 노트북 (셀 출력 = 로그)
+│   │   └── m1_training_runs/<run>/     #   학습 프로토콜·소스·리포트
+│   ├── mission2/                       # 화자 구분
+│   │   ├── inference.py, mission2/, src/   # 추론 (V0 + Whisper 결합)
+│   │   ├── train_script/{02,03,m2W2V}/     # 분기별 학습
+│   │   └── reference/                      # 공식 채점 실행 기록
+│   └── mission3/                       # 텍스트 증상 분류
+│       ├── inference.py, models.py, preprocess.py, config/ensemble.yaml
+│       ├── team_sam_train/, qwen3_4b_1024_tw_raw_train/, train_common/
+│       └── train_all.sh
 │
-├── model.py                      # 4-1 StreamingEnsemble (Qwen + 음성 RoBERTa 혼합)
-├── models/
-│   ├── aut.py                    # Qwen3-Omni AuT 음성 인코더 로더
-│   ├── qwen35_cls/stream.py      # Qwen3.8 텍스트 스트리밍 분류기
-│   └── roberta_xattn/model.py    # 음성 cross-attention RoBERTa + 누적 헤드
-├── dcc_m4_model.py               # 4-2 Engine (F1·F2·F3b 앞단, 생존분석 AUX, 정지 HGB)
-│
-├── assets/                       # 공개 기반 모델 설정·토크나이저 (가중치 제외)
-│   ├── aut/                      #   audio_tower.safetensors 필요
-│   ├── qwen38_nf4/               #   model-0000{1..4}-of-00004.safetensors 필요
-│   └── roberta/
-├── checkpoints/
-│   └── ensemble.pt               # 4-1 증상별 혼합 가중치·경로 설정 (가중치 아님)
-│
-├── training/                     # 학습 재현 코드 (노트북 셀 출력 = 학습 로그)
-│   ├── README.md                 #   학습 기록 개요
-│   ├── 경로_정리.md               #   코드 속 고정 경로·환경변수 의미
-│   ├── 4-1/
-│   │   ├── train_qwen_27B/       #   Qwen3.8-27B LoRA 분류기 (training.ipynb, code/, evidence/)
-│   │   ├── train_roberta/        #   음성 결합 RoBERTa (training.ipynb, code/, pe1024/ = 1024 위치 확장)
-│   │   └── make_checkpoint/      #   Qwen3.8 NF4 변환
-│   └── 4-2/
-│       ├── code/                 #   dcc_m4_pipeline.py (앞단 3모델·결합·정지 분류기), run_all.sh, splits/
-│       ├── aux_생존분석/          #   Qwen3-8B 생존분석 학습 코드·로그
-│       ├── logs/                 #   최종 학습 실행 로그 (run_20261123_0041)
-│       ├── make_checkpoint/      #   dcc_m4_4-2.ckpt 생성 스크립트
-│       └── training.ipynb
-│
-└── presentation/
-    ├── DCC2026_Mission4_최종발표.pptx
-    └── DCC2026_Mission4_최종발표.pdf
+└── mission4/                           # 본선 (실제 제출 코드)
+    ├── inference.py                    # 주최측 템플릿 + Predictor (4-1·4-2 공통)
+    ├── model.py, models/               # 4-1 StreamingEnsemble
+    ├── dcc_m4_model.py                 # 4-2 Engine
+    ├── requirements.txt, asset_manifest.json
+    ├── assets/                         # 공개 기반 모델 설정·토크나이저 (가중치 제외)
+    ├── checkpoints/ensemble.pt         # 4-1 증상별 혼합 가중치
+    ├── training/                       # 학습 코드·노트북·로그
+    │   ├── 4-1/{train_qwen_27B, train_roberta, make_checkpoint}/
+    │   ├── 4-2/{code, aux_생존분석, logs, make_checkpoint}/
+    │   └── 경로_정리.md
+    └── presentation/                   # 최종 발표 pptx · pdf
 ```
 
 ## 재현
 
-### 학습
-- 데이터: AI-Hub 119 신고 통화 **Training 폴더만** 사용 (팀 분할 fit 26,284 / dev 2,916통화). Validation은 평가에만 사용.
-- 4-1: `training/4-1/*/training.ipynb`에서 `RUN = True`로 실행. 환경은 각 폴더 `requirements.txt`.
-- 4-2: `training/4-2/code/`에서 `source config.env && ./run_all.sh` (환경 `uv.lock`, 자세한 내용은 `README_재현프로젝트.md`). 체크포인트는 `training/4-2/make_checkpoint/make_4-2_ckpt.sh`로 묶음.
-- 경로가 학습 서버 기준으로 남아 있는 부분은 `training/경로_정리.md`를 보고 맞춥니다.
+- **가중치는 포함하지 않았습니다** (미션당 수 GB~수십 GB). 각 미션 README에 필요한 파일과 위치가 있고, 받아서 같은 경로에 두면 됩니다.
+- 데이터는 AI-Hub 119 신고 통화 데이터를 따로 받아야 합니다. 모든 학습은 Training 폴더만 썼습니다.
+- 공개용으로 학습 서버 경로와 팀 내부 링크를 `<WORK>`, `<HOME>`, `<DATA>`, `<team-repo>`, `<team-drive-folder>` 등으로 치환했습니다 (`mission4/training/경로_정리.md` 참고).
 
-### 추론
-대용량 가중치(약 28 GB)는 레포에 포함하지 않았습니다. 원본 제출물 `DCC2026_최종제출.zip`에서 아래 파일을 같은 경로에 두면 됩니다 (`asset_manifest.json`의 sha256으로 확인 가능).
-
-| 경로 | 용도 |
-|---|---|
-| `assets/aut/audio_tower.safetensors` | 4-1 음성 인코더 |
-| `assets/qwen38_nf4/model-0000{1..4}-of-00004.safetensors` | 4-1 Qwen3.8 NF4 본체 |
-| `checkpoints/qwen38_text.pt`, `checkpoints/roberta_public.pt` | 4-1 학습 가중치 |
-| `checkpoints/dcc_m4_4-2.ckpt` | 4-2 학습 가중치 + Qwen 본체 묶음 |
-
+### Mission 4 추론
 ```bash
+cd mission4
 python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements.txt
 
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python inference.py --mission 4-1 \
     --audio_dir {wav 폴더} --label_dir {json 폴더} --ckpt_path checkpoints/ensemble.pt --output outputs/mission4-1.csv
-
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python inference.py --mission 4-2 \
     --audio_dir {wav 폴더} --label_dir {json 폴더} --ckpt_path checkpoints/ensemble.pt --output outputs/mission4-2.csv
 ```
+- 필요한 가중치: `assets/aut/audio_tower.safetensors`, `assets/qwen38_nf4/model-0000{1..4}-of-00004.safetensors`, `checkpoints/{qwen38_text.pt, roberta_public.pt, dcc_m4_4-2.ckpt}` (`asset_manifest.json`에 sha256).
+- GPU 전용 (4-1: RTX 4090 24 GB, 4-2: RTX 4080 SUPER 16 GB). 4-2는 첫 실행 때 `dcc_m4_4-2.ckpt`를 캐시에 풉니다(약 11 GB).
 
-- GPU 전용 (4-1: RTX 4090 24 GB, 4-2: RTX 4080 SUPER 16 GB에서 확인). 네트워크 불필요.
-- 4-2는 처음 실행할 때 `dcc_m4_4-2.ckpt`를 캐시 폴더에 한 번 풉니다(약 11 GB). 위치: `$DCC_M4_CACHE` → 체크포인트 옆 `.dcc_m4_4-2.ckpt.unpacked/` → 임시 폴더.
+### Mission 4 학습
+- 4-1: `mission4/training/4-1/*/training.ipynb`에서 `RUN = True`로 실행.
+- 4-2: `mission4/training/4-2/code/`에서 `source config.env && ./run_all.sh` (자세한 내용은 `README_재현프로젝트.md`).
+
+예선 미션의 실행 방법은 각 폴더의 `README.md`를 참고하세요.
 
 ## 팀 3407
 이현석(팀장) · 김진수 · 백성현 · 이태호 · 장윤상

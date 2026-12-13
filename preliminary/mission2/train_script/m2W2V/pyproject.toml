@@ -1,0 +1,45 @@
+[project]
+name = "m2w2v"
+version = "0.1.0"
+description = "W2V-BERT 2.0 based caller vs. 119 responder classification"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "accelerate==1.10.1",
+    "hydra-core==1.3.2",
+    "huggingface-hub==0.35.3",
+    "numpy==2.2.6",
+    "safetensors==0.6.2",
+    "scikit-learn==1.7.2",
+    "scipy==1.15.3",
+    "soundfile==0.13.1",
+    "tensorboard==2.20.0",
+    "torch==2.7.1",
+    "torchaudio==2.7.1",
+    "transformers==4.57.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==8.4.2",
+    "ruff==0.13.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/m2w2v"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+

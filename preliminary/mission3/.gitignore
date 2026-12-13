@@ -1,0 +1,10 @@
+# checkpoints live on Google Drive (see README)
+weights/*
+!weights/README.md
+
+# local data link and run outputs
+data
+outputs/
+__pycache__/
+work/
+*.pyc

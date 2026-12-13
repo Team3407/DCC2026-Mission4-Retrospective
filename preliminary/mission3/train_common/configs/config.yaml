@@ -1,0 +1,31 @@
+project_name: mission3_symptom
+seed: 0
+
+paths:
+  # Train frame (build_frame.py) and run output root; the entry point overrides both.
+  data: dataset_frame/calls.parquet
+  run_root: output/mission3_symptom
+
+llm:
+  name: Qwen/Qwen3-4B-Instruct-2507
+  tag: qwen3_4b_qlora
+  max_length: 512
+  batch_size: 16
+  gradient_accumulation_steps: 1
+  num_train_epochs: 2
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  max_grad_norm: 1.0
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  # thresholds.json path; trains with w=(1-t)/t so each chosen t moves to 0.5.
+  pos_weight_thresholds: null
+
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: ${paths.run_root}/hydra/${now:%Y-%m-%d}/${now:%H-%M-%S}

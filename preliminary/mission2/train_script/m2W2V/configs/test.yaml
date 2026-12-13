@@ -1,0 +1,10 @@
+defaults:
+  - data: default
+  - _self_
+
+seed: 24
+batch_size: 8
+num_workers: 8
+bf16: true
+tf32: true
+

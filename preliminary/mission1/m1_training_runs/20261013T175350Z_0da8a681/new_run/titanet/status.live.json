@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "phase": "write_outputs",
+  "step": 3,
+  "total": 3,
+  "elapsed_seconds": 2925.8977016501594,
+  "updated_at_utc": "2026-10-13T20:29:08.310176+00:00",
+  "pid": 3779968,
+  "device": "cuda",
+  "batch_size": 8,
+  "gradient_accumulation": 1,
+  "run_manifest_sha256": "967546f3fe0a7c03e0ddeb6aa31a5c8724b593baa33fc1ce75f97ca31b36635f"
+}

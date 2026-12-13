@@ -1,0 +1,35 @@
+defaults:
+  - data: default
+  - model: w2v_bert_sv
+  - training: a100
+  - _self_
+
+seed: 24
+
+model:
+  # Train the LMFT W2V-BERT backbone, SV adapters/pooling/bottleneck, and role classifier.
+  freeze_backbone: false
+  freeze_sv_frontend: false
+  gradient_checkpointing: true
+
+training:
+  # Full fine-tuning needs a lower LR than adapter-only training.
+  learning_rate: 1.0e-5
+
+  # Effective batch remains 64: 8 samples x 8 accumulation steps x 1 GPU.
+  # Expected A100 40GB peak is approximately 18-28 GiB with BF16 and checkpointing.
+  # Actual peak depends on the utterance lengths grouped into each dynamic batch.
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 64
+  gradient_accumulation_steps: 8
+  gradient_checkpointing: true
+
+  # The target training server has two CPU cores.
+  dataloader_num_workers: 2
+
+hydra:
+  run:
+    dir: output/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  output_subdir: .hydra
+  job:
+    chdir: false

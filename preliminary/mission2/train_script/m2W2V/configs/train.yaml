@@ -1,0 +1,15 @@
+defaults:
+  - data: default
+  - model: w2v_bert_sv
+  - training: a100
+  - _self_
+
+seed: 24
+
+hydra:
+  run:
+    dir: output/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  output_subdir: .hydra
+  job:
+    chdir: false
+

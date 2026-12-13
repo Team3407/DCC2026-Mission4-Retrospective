@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "candidate_id": "m1_mask_drop_660hz_full_finetune_20260919",
+  "mission": 1,
+  "purpose": "development_candidate_then_official_deployment_score",
+  "fit_scope": "all_fixed_training_calls",
+  "fit_calls": 29200,
+  "split_manifest_sha256": "4d22abc7ba651daf4a911c2bc93df3f4ba832dcc6f8f74835bee2374782044d0",
+  "organizer_validation_used_for_fit": false,
+  "model": {
+    "backbone": "microsoft/wavlm-base-plus-sv",
+    "freeze_feature_encoder": false,
+    "head": "linear_binary_gender",
+    "seed": 1001,
+    "epochs": 3,
+    "lr_ssl": 0.00001,
+    "lr_conv": 0.000001,
+    "lr_head": 0.001,
+    "gradient_checkpointing": false
+  },
+  "deployment_contract": {
+    "batch_size": 8,
+    "chunk_seconds": 4.0,
+    "chunk_aggregation": "mean_logit",
+    "threshold": 0.5,
+    "organizer_validation_rows": 3640
+  },
+  "preprocessing": {
+    "name": "fixed_660hz_mask_drop_before_4s_chunk",
+    "input": "caller-only speaker==1 startAt/endAt spans",
+    "tone_is_audio_candidate_not_annotation": true,
+    "center_hz": 660.0,
+    "band_hz": [640.0, 680.0],
+    "neighbor_band_hz": [[560.0, 620.0], [700.0, 760.0]],
+    "nfft": 1024,
+    "frame_samples": 512,
+    "hop_samples": 80,
+    "snr_db_min": 15.0,
+    "power_fraction_min": 0.2,
+    "min_consecutive_frames": 5,
+    "operation": "remove_detected_intervals_then_compact; zero_pad_only_to_min_xvector_samples",
+    "minimum_xvector_samples": 8000,
+    "apply_before_random_crop": true,
+    "apply_to_training_and_deployment": true
+  },
+  "selection": {
+    "organizer_validation_fit": false,
+    "internal_valid_used_for_fit": false,
+    "epoch_selection": "fixed_epoch_2_for_all_training_artifact",
+    "official_score_required_before_adoption": true
+  },
+  "execution_code_sha256": {
+    "src/m1_mask_drop_660hz.py": "620699dd534fb7d2d502675e8bd07c0093e442ee9047c4f454b4e43073ce9e4e",
+    "src/m1_mask_drop_full_finetune.py": "c478fa233839efa5d3dca783f7988492b4e9d7f7f73f2f1c86ac1b17a66424e5",
+    "src/finetune_m1.py": "47dae4aa02569a11611767b7e9ae9742084d08896146a940a0b746868cfd3698",
+    "src/m1_experiment_common.py": "6f4fb300181571e286e4b71fac3b08e0de85773b7d2a98fc87327dd402f64d37",
+    "src/ssl_utils.py": "b37a5604dfbf613222ecd7250ed9c25b60c117a5ea873c61db39feb44cb175fe",
+    "src/ssl_compare.py": "fbe43d90f7b1cd90a3fe66d040304f92127ca477d25b93775d202460a4a61c6d",
+    "src/loaders.py": "038b5c4fa81bc6061c0211990c0559827a48652dc4890c089c3215795cac59f8",
+    "src/common.py": "4d3ce99382de20b88d0e3834fe322b1f4c930e697d02452c07f59af59d12007e",
+    "src/audio.py": "a822991d6afc1c497ad9eb1d24746b0180a4c93c90a5b70d0bb26afddea41ced",
+    "src/deployment_batch_contract.py": "156d352290631bdbe39d18578091b95c2a9cce298132ef6d51a72bcba2413bff"
+  },
+  "artifacts_required": [
+    "epoch0.pt",
+    "epoch1.pt",
+    "epoch2.pt",
+    "best.pt",
+    "training_report.json",
+    "live_status.json"
+  ],
+  "resource_policy": {
+    "device": "cuda",
+    "batch_size": 16,
+    "gradient_accumulation": 1,
+    "no_execution_on_shared_p100_without_preflight": true,
+    "candidate_only_until_review_and_official_score": true
+  },
+  "notes": [
+    "This candidate does not modify the incumbent ZIP.",
+    "The 660 Hz detector is an audio-derived candidate and is not asserted to identify privacy annotations.",
+    "The prior replay was development-only and did not fit parameters; this run tests whether full fine-tuning benefits from the same fixed transform.",
+    "A deployment runner with the same mask-drop transform is required before any official score is called official."
+  ]
+}

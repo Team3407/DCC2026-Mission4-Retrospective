@@ -1,0 +1,19 @@
+.DS_Store
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+.omx/
+
+# Data is provided separately on the training machine.
+/data
+
+# Hydra / Trainer artifacts.
+output/
+wandb/
+
+# Local model downloads.
+models/
+*.pth
+*.pt

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "mission": 1,
+  "candidate_id": "m1_full_training_all_unfrozen_3epoch_20260918",
+  "purpose": "fit all labeled Training calls while unfreezing every WavLM-SV parameter for three epochs",
+  "data_contract": {
+    "fit_root": "Training",
+    "fit_calls": 29200,
+    "old_train_calls": 23360,
+    "internal_valid_calls_reused_for_fit": 5840,
+    "organizer_validation_calls": 3640,
+    "organizer_validation_used_for_fit": false,
+    "split_manifest_sha256": "4d22abc7ba651daf4a911c2bc93df3f4ba832dcc6f8f74835bee2374782044d0",
+    "label_fields": ["startAt", "endAt", "speaker", "gender"],
+    "caller_only": "speaker==1"
+  },
+  "model_contract": {
+    "backbone": "microsoft/wavlm-base-plus-sv",
+    "all_parameters_trainable": true,
+    "feature_encoder_trainable": true,
+    "layer_weights_trainable": true,
+    "tdnn_trainable": true,
+    "head": "linear",
+    "loss": "binary_cross_entropy_with_logits"
+  },
+  "input_contract": {
+    "chunk_seconds": 4.0,
+    "batch_size": 16,
+    "gradient_accumulation": 1,
+    "sample_rate": 8000,
+    "chunk_aggregation": "mean_logit",
+    "normalization": "batch_max",
+    "separator_samples": 0
+  },
+  "optimization": {
+    "seed": 1001,
+    "epochs": 3,
+    "lr_head": 0.001,
+    "lr_ssl": 0.00001,
+    "lr_conv": 0.000001,
+    "weight_decay": 0.01,
+    "gradient_clip_norm": 1.0,
+    "gradient_checkpointing": false,
+    "amp_fp16": false,
+    "checkpoint_selected_epoch": 2
+  },
+  "selection": {
+    "internal_selection": false,
+    "fixed_checkpoint_rule": "last_epoch",
+    "official_validation_score_required": true,
+    "official_score_eligible": false
+  },
+  "immutability": {
+    "prior_protocols_unchanged": true,
+    "prior_submission_zip_unchanged": true,
+    "result_after_training_only": true
+  }
+}

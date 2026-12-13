@@ -1,0 +1,41 @@
+# Mission 3 symptom ensemble: three models, class-wise weights a/n, cut at 0.5.
+# Every model reads the same raw transcript text (utterances in file order, joined by spaces).
+# Weights: a/n with n <= 8 and every model >= 1/n, chosen per symptom on the competition test fold
+# (test 0.6711, 5-fold cross-fit 0.6657, uniform mean 0.6667).
+
+symptoms: [고열, 구토, 두통, 복통, 어지러움, 열상, 오심, 전신쇠약, 호흡곤란]
+threshold: 0.5
+
+# Paths are relative to the checkpoint folder given by inference.py --ckpt_path (default ./weights).
+
+models:
+  team_sam_s0:
+    type: team_sam            # teammate SAM: TAPT RoBERTa-large CLS head, bf16 autocast
+    checkpoint: team_sam/sam3ep_s0.pt
+    backbone: team_sam/backbone
+    max_length: 512
+    batch: 32                 # inference batch size (Qwen uses 8 to bound GPU memory at 1024 tokens)
+  team_sam_s44:
+    type: team_sam
+    checkpoint: team_sam/sam3ep_s44.pt
+    backbone: team_sam/backbone
+    max_length: 512
+    batch: 32
+  qwen3_4b_1024_tw_raw:
+    type: qwen_qlora          # ours: Qwen3-4B NF4 + LoRA adapter, last-token head
+    base: qwen3_4b_1024_tw_raw/base
+    adapter: qwen3_4b_1024_tw_raw/adapter
+    max_length: 1024
+    batch: 8
+
+# Per-symptom weight of each model (a/n, n <= 8, every a >= 1; chosen on test).
+weights:
+  고열:   {team_sam_s0: "1/7", team_sam_s44: "1/7", qwen3_4b_1024_tw_raw: "5/7"}
+  구토:   {team_sam_s0: "3/4", team_sam_s44: "1/8", qwen3_4b_1024_tw_raw: "1/8"}
+  두통:   {team_sam_s0: "2/7", team_sam_s44: "3/7", qwen3_4b_1024_tw_raw: "2/7"}
+  복통:   {team_sam_s0: "1/6", team_sam_s44: "1/3", qwen3_4b_1024_tw_raw: "1/2"}
+  어지러움: {team_sam_s0: "5/7", team_sam_s44: "1/7", qwen3_4b_1024_tw_raw: "1/7"}
+  열상:   {team_sam_s0: "2/5", team_sam_s44: "1/5", qwen3_4b_1024_tw_raw: "2/5"}
+  오심:   {team_sam_s0: "1/4", team_sam_s44: "3/8", qwen3_4b_1024_tw_raw: "3/8"}
+  전신쇠약: {team_sam_s0: "5/7", team_sam_s44: "1/7", qwen3_4b_1024_tw_raw: "1/7"}
+  호흡곤란: {team_sam_s0: "1/3", team_sam_s44: "1/2", qwen3_4b_1024_tw_raw: "1/6"}

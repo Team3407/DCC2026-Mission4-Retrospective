@@ -1,0 +1,180 @@
+{
+ "package": "DCC 2026 Mission 4 final submission (4-1 + 4-2)",
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 1968,
+   "sha256": "ec445f4fa94f22d6a60d82e85ef77782ced17e01b8e5942ddaa824308b4969f9"
+  },
+  {
+   "path": "assets/aut/audio_tower.safetensors",
+   "bytes": 1295908400,
+   "sha256": "a7aa8f8ff3f73652f043225fb1dea5735a786ea50e0560f59184d98c8372c3b0"
+  },
+  {
+   "path": "assets/aut/config.json",
+   "bytes": 13671,
+   "sha256": "eab5093d47807aaf894119506b238b2b1cee70d08456e894fee9a012d88f2e0d"
+  },
+  {
+   "path": "assets/aut/preprocessor_config.json",
+   "bytes": 603,
+   "sha256": "b10e27fd4542cf89ec7145942b87f3e65408d4e9f9d031a29acdd293c15fb3fc"
+  },
+  {
+   "path": "assets/qwen38_nf4/chat_template.jinja",
+   "bytes": 9004,
+   "sha256": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375"
+  },
+  {
+   "path": "assets/qwen38_nf4/config.json",
+   "bytes": 3222,
+   "sha256": "a2ae7bb786fc0a1598caf0a09f304173d0941edbf3703d5f41157bff9112437e"
+  },
+  {
+   "path": "assets/qwen38_nf4/generation_config.json",
+   "bytes": 202,
+   "sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e"
+  },
+  {
+   "path": "assets/qwen38_nf4/merges.txt",
+   "bytes": 3353259,
+   "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+  },
+  {
+   "path": "assets/qwen38_nf4/model-00001-of-00004.safetensors",
+   "bytes": 3975832062,
+   "sha256": "39516595ae4a20d6d29462f2d46f1893136725a9f20a793d2b83855422851427"
+  },
+  {
+   "path": "assets/qwen38_nf4/model-00002-of-00004.safetensors",
+   "bytes": 3973476982,
+   "sha256": "dd56dad67530fe6b75a91ecf24624abe740bb83de18743900d1415dc0125df5a"
+  },
+  {
+   "path": "assets/qwen38_nf4/model-00003-of-00004.safetensors",
+   "bytes": 3973477134,
+   "sha256": "fcc9cf1e898b7ab1bd54c9d14118700d43b2e2fa3535f673859ce70f6813684f"
+  },
+  {
+   "path": "assets/qwen38_nf4/model-00004-of-00004.safetensors",
+   "bytes": 3188008726,
+   "sha256": "2a830445f0abd82d62fa8cbae95a618ad846fcd6784b00368e2bfa9ff4a75768"
+  },
+  {
+   "path": "assets/qwen38_nf4/model.safetensors.index.json",
+   "bytes": 297979,
+   "sha256": "79d05f8f9cf65b3f910664543fc5d11bd6b82884ccccb1244c39d800777eb92f"
+  },
+  {
+   "path": "assets/qwen38_nf4/tokenizer.json",
+   "bytes": 12809320,
+   "sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3"
+  },
+  {
+   "path": "assets/qwen38_nf4/tokenizer_config.json",
+   "bytes": 9984,
+   "sha256": "207c03c41a06a9c3b0cc527d8a56115159c1eac6b59a4ffae85b646e773d074e"
+  },
+  {
+   "path": "assets/qwen38_nf4/vocab.json",
+   "bytes": 6722759,
+   "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+  },
+  {
+   "path": "assets/roberta/config.json",
+   "bytes": 548,
+   "sha256": "1fa959e4284ee6e9275fddd4b5e6dcafccad69dac6fc8d1279c67033ba5e6603"
+  },
+  {
+   "path": "assets/roberta/special_tokens_map.json",
+   "bytes": 173,
+   "sha256": "2b2b6960db46dfc77be309404710b41541fb8f46596b9622f5456be4538df942"
+  },
+  {
+   "path": "assets/roberta/tokenizer.json",
+   "bytes": 751504,
+   "sha256": "66ac6204e18a45fa724fca7d44bc5f450881aa4c34f6352ddf27ada2294f07d3"
+  },
+  {
+   "path": "assets/roberta/tokenizer_config.json",
+   "bytes": 375,
+   "sha256": "2c869369e1420125b87876b036ef9715e6844e73dcabb65791e0f655aa11cb9d"
+  },
+  {
+   "path": "assets/roberta/vocab.txt",
+   "bytes": 248477,
+   "sha256": "1ad4978b5dbe269dcc402a3c6eb71ceab21d712bca3b7d3b9994845e54cdcb39"
+  },
+  {
+   "path": "checkpoints/dcc_m4_4-2.ckpt",
+   "bytes": 11419023360,
+   "sha256": "84a44d54d59264a050450a82108331ce71c32ab7985b9bf53f642e4682188727"
+  },
+  {
+   "path": "checkpoints/ensemble.pt",
+   "bytes": 2227,
+   "sha256": "5f57e590af4b9f4efd9c95d1630f89cfb2e16e31dc0b29abcd06d157abbbe698"
+  },
+  {
+   "path": "checkpoints/qwen38_text.pt",
+   "bytes": 79495899,
+   "sha256": "b99e25dd14731271c01e1bff873ea2ad7a7b3747aa44bbca2df0505aa58bd5e8"
+  },
+  {
+   "path": "checkpoints/roberta_public.pt",
+   "bytes": 781693964,
+   "sha256": "c55a42e09ba4bab75386ba80a8bc8fd959aca76dc413418a28ec539540e6e79e"
+  },
+  {
+   "path": "dcc_m4_model.py",
+   "bytes": 20067,
+   "sha256": "d4d777127da84ed67bf4396ac688e62f257a87ddc561b70e90b4728e3f28bf76"
+  },
+  {
+   "path": "inference.py",
+   "bytes": 23532,
+   "sha256": "4c050ffc5350a2a56588f954b31808d3abb71e2924e6c1e6f07f38a73554eaf2"
+  },
+  {
+   "path": "model.py",
+   "bytes": 8456,
+   "sha256": "90e044d36c46dd3b075fdb719ce1e747c7fb8b0c073788760a3d6633fd2ddf4b"
+  },
+  {
+   "path": "models/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "models/aut.py",
+   "bytes": 3618,
+   "sha256": "d56f8181204325fb192c840e0d00a7c9f4c3cf581fa69ee7d1282cff068b8d49"
+  },
+  {
+   "path": "models/qwen35_cls/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "models/qwen35_cls/stream.py",
+   "bytes": 3218,
+   "sha256": "e1e6aa9fe441d5154c4a957066ee2ca3d43041bb5488d2d4b70b7c7961cbd657"
+  },
+  {
+   "path": "models/roberta_xattn/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "models/roberta_xattn/model.py",
+   "bytes": 30314,
+   "sha256": "d8308caa8b8b06c61096df01c79166f9e7340bbd98c5b21a1401876ee93d795b"
+  },
+  {
+   "path": "requirements.txt",
+   "bytes": 1208,
+   "sha256": "44eecaad9753578f196ba82c9fab23dfa81eee7f5378f254c5a874d0dd8de0ca"
+  }
+ ]
+}
